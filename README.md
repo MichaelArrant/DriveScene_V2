@@ -69,10 +69,6 @@ Four occupancy maps from CARLA frame 794 (lead-braking scenario); top row: origi
 
 </details>
 
-## Limitations
-
-The four headline findings come from simulation, a development split or nuScenes reference data; none establishes real-world accuracy. Phase 10 is a transfer and measurement diagnostic, not an independently ground-truthed real-world accuracy benchmark. Phases 1–11 are documented research investigations; Phase 12 is unfinished. DriveScene V2 is not a road-ready driving system or a safety certification.
-
 ## Start here
 
 DriveScene V2 consists of 11 interconnected research phases, progressing from image-level perception to spatial representation, temporal reasoning, trajectory forecasting, and system-level evaluation.
