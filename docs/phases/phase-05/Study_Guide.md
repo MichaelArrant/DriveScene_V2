@@ -13,7 +13,7 @@ How should a driving system treat a car that the camera saw a moment ago but doe
 **Pipeline relationship.**
 
 - **Builds on:** Named histories from [Phase 4](../phase-04/Study_Guide.md), positions based on the distances from [Phase 2](../phase-02/Study_Guide.md), and the current map from [Phase 3](../phase-03/Study_Guide.md).
-- **Provides:** A clear separation between "seen now" and "only remembered". The later phases rely on it: [Phase 6](../phase-06/Study_Guide.md), [Phase 7](../phase-07/Study_Guide.md) give no speed or forecast to a hidden car. The memory is a separate layer and never changes the map.
+- **Provides:** A clear separation between "seen now" and "only remembered". The later phases rely on it: [Phase 6](../phase-06/Study_Guide.md) and [Phase 7](../phase-07/Study_Guide.md) give no speed or forecast to a hidden car. The memory is a separate layer and never changes the map.
 
 **Methodology.** Each tracked road user has its own memory record. When a detection is missing, the record is kept for a limited time and labeled as a *hypothesis*. Two policies were tested on 25 held-out scenes: a fixed time limit, and a small neural network (the learned gate) that decides which hypotheses are worth keeping.
 

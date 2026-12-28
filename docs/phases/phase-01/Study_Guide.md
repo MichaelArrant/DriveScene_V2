@@ -27,6 +27,8 @@ Which pixels in a camera image show drivable road, and which show lane markings?
 
 IoU is the shared area divided by the total area of label and prediction. In a Phase 3 test, the road mask also reduced ground wrongly called free from 15.2% to 5.4%. The price was less free ground found: 61.6% instead of 85.6%.
 
+The first SegFormer-B2 run reached 35.2%, but its trained weights were lost. The repeated run with 35.0% is the one that later phases use.
+
 **Limitations.** Lane overlap is still only about one third, mostly because the model marks too many pixels as lane. All scores come from the development images that were also used to choose the model. The sealed images were never scored. A missing lane label does not prove that no lane is there.
 
 New to the topic? Read the slides in order. They start from the basics and explain every term.

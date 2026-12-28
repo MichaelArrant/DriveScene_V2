@@ -8,7 +8,7 @@
 
 Phase 9 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test the frozen components of the earlier phases under controlled and dangerous situations, and find out which part fails first. |
 | **Pipeline relationship** | **Builds on:** All components from [Phase 1](../phase-01/README.md) to [Phase 8](../phase-08/README.md), unchanged.<br>**Provides:** Evidence about where the chain breaks. [Phase 10](../phase-10/README.md) continues with real videos and uses the original system, because the repair tested here was not approved. [Phase 11](../phase-11/README.md) includes the corrected results. |

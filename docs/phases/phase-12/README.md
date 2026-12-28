@@ -4,7 +4,7 @@
 
 Phase 12 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Prepare a fair test of the complete pipeline: one documented run from raw image to final result. |
 | **Pipeline relationship** | **Builds on:** The components, decisions and open questions collected in [Phase 11](../phase-11/README.md).<br>**Provides:** Nothing yet. It is planned as the last step, which puts the earlier milestones together. |

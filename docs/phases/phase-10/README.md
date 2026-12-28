@@ -8,10 +8,10 @@
 
 Phase 10 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test what can be said honestly about the system on real videos from the project owner's own car, where no correct answers exist. |
-| **Pipeline relationship** | **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/README.md), tracking from [Phase 4](../phase-04/README.md) and relative depth from [Phase 2](../phase-02/README.md). Parts that need meters, such as [Phase 3](../phase-03/README.md), [Phase 6](../phase-06/README.md), [Phase 7](../phase-07/README.md), [Phase 8](../phase-08/README.md), cannot run on these videos, because the exact camera data are unknown.<br>**Provides:** A warning about how results are measured, which [Phase 11](../phase-11/README.md) checks again. No new component goes into the pipeline. |
+| **Pipeline relationship** | **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/README.md), tracking from [Phase 4](../phase-04/README.md) and relative depth from [Phase 2](../phase-02/README.md). Parts that need meters, such as [Phase 3](../phase-03/README.md), [Phase 6](../phase-06/README.md), [Phase 7](../phase-07/README.md) and [Phase 8](../phase-08/README.md), cannot run on these videos, because the exact camera data are unknown.<br>**Provides:** A warning about how results are measured, which [Phase 11](../phase-11/README.md) checks again. No new component goes into the pipeline. |
 | **Methodology** | 49,474 images from the project owner's car were analyzed with unchanged models. Labeled nuScenes scenes served as a check. |
 | **Key findings** | On labeled scenes, tracks agreed with the project's own detector in **81.6%** of cases, but only **44.9%** of the real objects were found. Two proposed improvements missed their goals and were not adopted. |
 | **Limitations** | The videos have no independent labels, so the real accuracy on them is unknown. |

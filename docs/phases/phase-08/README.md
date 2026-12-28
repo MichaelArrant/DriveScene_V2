@@ -8,7 +8,7 @@
 
 Phase 8 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test whether each forecast can get a region that contains the real path in at least 90 of 100 cases, and whether that region is useful as a warning. |
 | **Pipeline relationship** | **Builds on:** The forecasts from [Phase 7](../phase-07/README.md), which use the velocity from [Phase 6](../phase-06/README.md). Phase 8 does not improve them. It measures their errors.<br>**Provides:** Frozen regions that [Phase 9](../phase-09/README.md) tests under controlled conditions and [Phase 11](../phase-11/README.md) reviews. They describe how uncertain a position is, not how likely a collision is. |

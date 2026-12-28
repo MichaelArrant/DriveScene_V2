@@ -8,10 +8,10 @@
 
 Phase 5 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test how long the system should remember a road user that is no longer detected, without presenting the memory as a new observation. |
-| **Pipeline relationship** | **Builds on:** Named histories from [Phase 4](../phase-04/README.md), positions based on the distances from [Phase 2](../phase-02/README.md), and the current map from [Phase 3](../phase-03/README.md).<br>**Provides:** A clear separation between "seen now" and "only remembered". The later phases rely on it: [Phase 6](../phase-06/README.md), [Phase 7](../phase-07/README.md) give no speed or forecast to a hidden car. The memory is a separate layer and never changes the map. |
+| **Pipeline relationship** | **Builds on:** Named histories from [Phase 4](../phase-04/README.md), positions based on the distances from [Phase 2](../phase-02/README.md), and the current map from [Phase 3](../phase-03/README.md).<br>**Provides:** A clear separation between "seen now" and "only remembered". The later phases rely on it: [Phase 6](../phase-06/README.md) and [Phase 7](../phase-07/README.md) give no speed or forecast to a hidden car. The memory is a separate layer and never changes the map. |
 | **Methodology** | A fixed time limit and a small neural network were compared as rules for keeping or dropping a remembered road user. |
 | **Key findings** | Remembering for 2 seconds instead of 1 kept the missing road user in **87.6%** instead of 69.5% of 233 checked cases, but guesses without support rose from 301 to 555. A learned gate removed 27.7% of the unsupported guesses and kept 93.1% of the useful ones. |
 | **Limitations** | A remembered car is a guess, not a confirmed car. The tests come from only five recordings that the project had used before. |

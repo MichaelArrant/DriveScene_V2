@@ -244,7 +244,7 @@ If errors followed a perfect bell curve, the size of a 90% region could be taken
 <summary><b>Show the answers</b></summary>
 
 1. Matrices are m²; the quadratic score is dimensionless.
-2. Yes: $4/9<1$.
+2. Yes: 4/9 is less than 1.
 3. $3\pi$ m².
 4. The region could be excessively large, under-cover a critical subgroup, or be evaluated on exposed/biased support.
 5. No.

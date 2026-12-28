@@ -13,7 +13,7 @@ How far away is each thing that the camera sees, in meters?
 **Pipeline relationship.**
 
 - **Builds on:** The raw camera image, the known camera calibration and a public depth model. It does not need the result of Phase 1.
-- **Provides:** Distances for [Phase 3](../phase-03/Study_Guide.md), which combines them with road labels, detected objects and calibration to build a map. [Phase 5](../phase-05/Study_Guide.md), [Phase 6](../phase-06/Study_Guide.md) use them to place road users in the world. Depth alone does not describe the scene.
+- **Provides:** Distances for [Phase 3](../phase-03/Study_Guide.md), which combines them with road labels, detected objects and calibration to build a map. [Phase 5](../phase-05/Study_Guide.md) and [Phase 6](../phase-06/Study_Guide.md) use them to place road users in the world. Depth alone does not describe the scene.
 
 **Methodology.** The public model Depth Anything V2 was adapted to street scenes by retraining only its last part. Laser measurements (LiDAR) served for training and checking, never as an input. Two nuScenes scenes were kept back and used once for the final test.
 

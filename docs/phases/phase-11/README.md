@@ -8,7 +8,7 @@
 
 Phase 11 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test whether the results of Phases 1 to 10 hold up when they are checked, recalculated and compared side by side. |
 | **Pipeline relationship** | **Builds on:** The archived results of all earlier phases, from [Phase 1](../phase-01/README.md) to [Phase 10](../phase-10/README.md).<br>**Provides:** One documented decision per component and a list of open questions for [Phase 12](../phase-12/README.md). It adds no new part to the pipeline. |

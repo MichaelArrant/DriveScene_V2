@@ -12,7 +12,7 @@ The system looks right on our own road videos. But is it right?
 
 **Pipeline relationship.**
 
-- **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/Study_Guide.md), tracking from [Phase 4](../phase-04/Study_Guide.md) and relative depth from [Phase 2](../phase-02/Study_Guide.md). Parts that need meters, such as [Phase 3](../phase-03/Study_Guide.md), [Phase 6](../phase-06/Study_Guide.md), [Phase 7](../phase-07/Study_Guide.md), [Phase 8](../phase-08/Study_Guide.md), cannot run on these videos, because the exact camera data are unknown.
+- **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/Study_Guide.md), tracking from [Phase 4](../phase-04/Study_Guide.md) and relative depth from [Phase 2](../phase-02/Study_Guide.md). Parts that need meters, such as [Phase 3](../phase-03/Study_Guide.md), [Phase 6](../phase-06/Study_Guide.md), [Phase 7](../phase-07/Study_Guide.md) and [Phase 8](../phase-08/Study_Guide.md), cannot run on these videos, because the exact camera data are unknown.
 - **Provides:** A warning about how results are measured, which [Phase 11](../phase-11/Study_Guide.md) checks again. No new component goes into the pipeline.
 
 **Methodology.** 49,474 images from the front camera were analyzed without changing any model. Some questions need correct answers. For these, the study went back to 58 labeled nuScenes scenes. Two proposed improvements had to meet limits that were fixed in advance.

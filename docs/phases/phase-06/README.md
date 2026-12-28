@@ -8,7 +8,7 @@
 
 Phase 6 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test whether the speed and direction of a road user can be estimated from past camera observations only. This is what *causal* means: no look into the future. |
 | **Pipeline relationship** | **Builds on:** Named histories from [Phase 4](../phase-04/README.md) and positions based on the distances from [Phase 2](../phase-02/README.md). It uses only real sightings, not the remembered positions from [Phase 5](../phase-05/README.md).<br>**Provides:** The current velocity of each visible, tracked road user. [Phase 7](../phase-07/README.md) extends it into a forecast, and [Phase 8](../phase-08/README.md) studies how uncertain that forecast is. A speed is not yet a future path. |

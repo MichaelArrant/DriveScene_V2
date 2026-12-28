@@ -8,7 +8,7 @@
 
 Phase 3 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test whether camera evidence can be combined into a top-down map that keeps "unknown" separate from "free". |
 | **Pipeline relationship** | **Builds on:** Road labels from [Phase 1](../phase-01/README.md), distances from [Phase 2](../phase-02/README.md), object boxes from a detector (YOLOv8m) and the camera calibration.<br>**Provides:** A map of the current moment. [Phase 5](../phase-05/README.md) shows it together with remembered road users, and [Phase 9](../phase-09/README.md) tests it in a simulator. The map has no memory of individual cars; that starts with [Phase 4](../phase-04/README.md). |

@@ -12,7 +12,7 @@ Where will that car be in one, two or three seconds?
 
 **Pipeline relationship.**
 
-- **Builds on:** The velocity from [Phase 6](../phase-06/Study_Guide.md), and past positions based on [Phase 2](../phase-02/Study_Guide.md), [Phase 4](../phase-04/Study_Guide.md).
+- **Builds on:** The velocity from [Phase 6](../phase-06/Study_Guide.md), and past positions based on [Phase 2](../phase-02/Study_Guide.md) and [Phase 4](../phase-04/Study_Guide.md).
 - **Provides:** Up to six future positions for each road user. [Phase 8](../phase-08/Study_Guide.md) measures how uncertain they are, [Phase 9](../phase-09/Study_Guide.md) tests them in a simulator and [Phase 11](../phase-11/Study_Guide.md) analyzes their errors. The forecast does not steer the car.
 
 **Methodology.** Simple forecasts were compared with learned models, including a recurrent network (LSTM). All methods were scored on the same 3,370 forecasts from 58 scenes. The rule for replacing the simple method was fixed before the test: at least 5% less error.

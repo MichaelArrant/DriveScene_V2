@@ -8,7 +8,7 @@
 
 Phase 4 is one milestone in a larger perception system, not a standalone solution.
 
-| | |
+| Topic | In short |
 |---|---|
 | **Research objective** | Test how well each road user can keep one identity from image to image. |
 | **Pipeline relationship** | **Builds on:** The camera image and object boxes from a detector. It does not use the map of [Phase 3](../phase-03/README.md). Matching with the distances from [Phase 2](../phase-02/README.md) was tested and rejected, because they were too noisy.<br>**Provides:** A named history for each road user. [Phase 5](../phase-05/README.md) needs it to remember, [Phase 6](../phase-06/README.md) to estimate speed and [Phase 7](../phase-07/README.md) to forecast. The tracker itself works in pixels and knows no meters. |
