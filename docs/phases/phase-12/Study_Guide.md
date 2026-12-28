@@ -1,18 +1,39 @@
-# Phase 12 study guide — Integration and reproducibility — preparation only
+# Phase 12 study guide: Integration and reproducibility (preparation only)
 
-**Target study time: 15 minutes**, including worked calculations and retrieval practice. Times are estimates, not a deadline; use the PDF pages to investigate unfamiliar concepts. Worked examples are illustrative unless explicitly labeled actual archived results. Try the questions before looking at the answer key.
+Can someone else run the whole system and get the same results?
 
-## Scope (2 min)
+## Overview
+
+*Phase 12 is one milestone in a larger perception system, not a standalone solution.*
+
+**Research objective.** Prepare a fair test of the complete pipeline: one documented run from raw image to final result.
+
+**Pipeline relationship.**
+
+- **Builds on:** The components, decisions and open questions collected in [Phase 11](../phase-11/Study_Guide.md).
+- **Provides:** Nothing yet. It is planned as the last step, which puts the earlier milestones together.
+
+**Methodology.** Not carried out yet. This guide explains how such a test should be planned.
+
+**Key findings.**
+
+**None yet.** Phase 12 is not complete and has no results.
+
+**Limitations.** It is still open whether the complete pipeline can be repeated by others, how long it takes, and whether parts that work alone also work together.
+
+Worked examples below are illustrative, not archived results. Try the questions before looking at the answers.
+
+## Scope
 
 Phase 12 is not documented as a completed investigation in the current release. This lesson is a preparation guide, not a report of completed integration or new experimental outcomes. It explains how a credible final integration and reproduction effort should be structured.
 
-## Frozen pipeline design (4 min)
+## Frozen pipeline design
 
 A research pipeline connects segmentation/detection → metric geometry/occupancy → tracking → persistent state → velocity → forecast → uncertainty. Each interface needs a contract: coordinate frame, units, timestamp, confidence/reference status, missing-data mask, IDs and expiry. The final integration must not silently treat a cached pixel observation as a fresh metric label.
 
 A reproducible run declares pinned code revision, model/checkpoint digests, input manifests, configs, software dependencies (Python, GPU driver, CUDA, library versions), random seeds, output directory, and expected metrics and tolerances. Build separate commands for data preparation, inference, aggregation and verification; record failures instead of deleting them. Separate actual end-to-end results from replay of stored intermediate values. A reproduction of reported arithmetic validates a narrower layer.
 
-## Timing and validation (4 min)
+## Timing and validation
 
 For a serial pipeline with stage latency $t_i$, $t_{serial}=\sum_i t_i$ (subject to transfer/scheduling overhead). In a pipelined execution, throughput can be constrained by slowest stage and shared compute, not necessarily reciprocal total latency. Measure latency distributions and throughput separately under specified warmup, hardware, synchronization and workload. Mean latency alone hides tail behavior. With 8 Hz input, the nominal sample interval is 125 ms; meeting the nominal deadline requires evidence about the actual full execution path, not video export settings.
 
@@ -20,13 +41,13 @@ Illustrative stages 25, 60, 30, 15 ms sum to 130 ms, greater than 125 ms if seri
 
 Use predeclared reproducibility tolerances. Exact hashes are appropriate for frozen artifacts; floating-point inference across hardware may require numerical thresholds and task-level checks. Validate counts, timestamps, transform direction, state age, finite numbers and metric contracts independently.
 
-## Preparation exercise (3 min)
+## Preparation exercise
 
 The [portable AB08 summary replay](../../REPRODUCIBILITY.md) is a bounded example: read a selected aggregate register, recompute the before/after difference, verify the frozen 2% rule. It ran in a fresh exported repository in the previous packaging work. It is **not** raw-cell reconstruction, actual perception inference, or Phase 12 end-to-end qualification.
 
 Design a future clean test: choose one frozen input cohort, one model checkpoint, one config, a documented command, outputs, and expected checks. State which stages are reproduced and which are replayed. Explain why one good report is not road-ready evidence.
 
-### Knowledge check (2 min)
+### Knowledge check
 
 1. Why must timestamps and frames be part of an interface contract?
 2. Distinguish latency from throughput.

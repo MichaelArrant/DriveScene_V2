@@ -4,6 +4,19 @@
 
 *Concept illustration — A conceptual map of free space, occupied space and the ego vehicle. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 3 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether camera evidence can be combined into a top-down map that keeps "unknown" separate from "free". |
+| **Pipeline relationship** | **Builds on:** Road labels from [Phase 1](../phase-01/README.md), distances from [Phase 2](../phase-02/README.md), object boxes from a detector (YOLOv8m) and the camera calibration.<br>**Provides:** A map of the current moment. [Phase 5](../phase-05/README.md) shows it together with remembered road users, and [Phase 9](../phase-09/README.md) tests it in a simulator. The map has no memory of individual cars; that starts with [Phase 4](../phase-04/README.md). |
+| **Methodology** | Geometry and fixed rules combine three kinds of evidence into free, occupied or unknown cells. The frozen rules were tested once. |
+| **Key findings** | On 146 unseen scenes, the map found **61.1%** of the known free cells and **22.0%** of the known occupied cells. It wrongly called 5.6% of the occupied cells free. |
+| **Limitations** | Most occupied cells are still missing, and errors are most frequent close to the car. "Free" does not mean safe. |
+
+## Research notes
 
 **Research question:** Represent observed FREE, OCCUPIED and UNKNOWN space without declaring unsupported cells free.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (18 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 47 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

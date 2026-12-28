@@ -4,6 +4,19 @@
 
 *Concept illustration — Illustrates experimental comparison and evidence review. The stylized plots are not numerical project results.*
 
+## Phase at a glance
+
+Phase 11 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether the results of Phases 1 to 10 hold up when they are checked, recalculated and compared side by side. |
+| **Pipeline relationship** | **Builds on:** The archived results of all earlier phases, from [Phase 1](../phase-01/README.md) to [Phase 10](../phase-10/README.md).<br>**Provides:** One documented decision per component and a list of open questions for [Phase 12](../phase-12/README.md). It adds no new part to the pipeline. |
+| **Methodology** | Archived results were checked, recalculated and compared on matching data. No model was trained. |
+| **Key findings** | All 901 archive checks passed. Four of ten main proposed changes were not adopted. The wrong starting position makes up **78%** of the average squared forecast error, so better positions matter most. |
+| **Limitations** | Checking old data creates no new evidence. Independent labels and a complete run from raw image to final result are still missing. |
+
+## Research notes
 
 **Research question:** Reconcile evidence across Phases 1–10 and make defensible architecture decisions.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (20 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 50 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

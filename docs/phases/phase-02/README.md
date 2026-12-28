@@ -4,6 +4,19 @@
 
 *Concept illustration — From camera observations to metric geometry and estimated depth. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 2 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether a single camera image can be turned into distances in meters, and measure how wrong those distances are. |
+| **Pipeline relationship** | **Builds on:** The raw camera image, the known camera calibration and a public depth model. It does not need the result of Phase 1.<br>**Provides:** Distances for [Phase 3](../phase-03/README.md), which combines them with road labels, detected objects and calibration to build a map. [Phase 5](../phase-05/README.md), [Phase 6](../phase-06/README.md) use them to place road users in the world. Depth alone does not describe the scene. |
+| **Methodology** | A public depth model was adapted with laser measurements as the reference, then tested once on two scenes that were kept back. |
+| **Key findings** | On two unseen scenes, the average depth error fell from 4.71 m to **2.86 m** (39% lower). |
+| **Limitations** | The error between 40 and 60 m became worse (9.9 m to 11.0 m). Two test scenes and one camera setup are a narrow basis. |
+
+## Research notes
 
 **Research question:** Recover supported metric depth and project camera observations.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (18 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 47 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

@@ -4,6 +4,19 @@
 
 *Concept illustration — Predicted future positions of actors (road users such as vehicles, cyclists or pedestrians); dotted paths are forecasts, not ego driving commands. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 7 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether a learned model forecasts the next three seconds better than a simple straight line at constant speed. |
+| **Pipeline relationship** | **Builds on:** The velocity from [Phase 6](../phase-06/README.md), and past positions based on [Phase 2](../phase-02/README.md), [Phase 4](../phase-04/README.md).<br>**Provides:** Up to six future positions for each road user. [Phase 8](../phase-08/README.md) measures how uncertain they are, [Phase 9](../phase-09/README.md) tests them in a simulator and [Phase 11](../phase-11/README.md) analyzes their errors. The forecast does not steer the car. |
+| **Methodology** | Simple and learned forecasts were compared on the same 3,370 cases, with the decision rule fixed before the test. |
+| **Key findings** | Constant speed with the Phase 6 velocity had an average movement error of **1.63 m** over 3 seconds, against 4.16 m with a Kalman velocity. An LSTM reached 1.55 m, but missed the fixed rule of a 5% gain. |
+| **Limitations** | Including the wrong starting position, the average error is about 5.7 m. The model gives one path and knows no lanes or other cars. |
+
+## Research notes
 
 **Research question:** Compare causal kinematic and learned 1–3 second forecasts.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (25 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 49 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

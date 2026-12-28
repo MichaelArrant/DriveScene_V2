@@ -1,5 +1,19 @@
 # Phase 12 — Integration and reproducibility
 
+## Phase at a glance
+
+Phase 12 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Prepare a fair test of the complete pipeline: one documented run from raw image to final result. |
+| **Pipeline relationship** | **Builds on:** The components, decisions and open questions collected in [Phase 11](../phase-11/README.md).<br>**Provides:** Nothing yet. It is planned as the last step, which puts the earlier milestones together. |
+| **Methodology** | Not carried out yet. Only the preparation is documented. |
+| **Key findings** | **None yet.** Phase 12 is not complete and has no results. |
+| **Limitations** | It is still open whether the complete pipeline can be repeated by others and how long it takes. |
+
+## Research notes
+
 **Research question:** Consolidate frozen pipeline reproduction, benchmark timing and final documentation.
 
 **What we tried:** Future scoped integration and replay work; preliminary worktree material exists locally but not treated as a finished phase.
@@ -12,7 +26,7 @@
 
 ## Study
 
-[Open the dedicated study guide (15 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — how to plan a fair test of the complete pipeline, with practice questions.
 
 ## Visual demonstrations
 

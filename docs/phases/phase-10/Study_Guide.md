@@ -1,80 +1,238 @@
-# Phase 10 study guide — Real-world Tesla transfer: measurement truth, forecasting and cadence
+# Phase 10 study guide: Real-world transfer
 
-**Target study time: 30 minutes**, including worked calculations and retrieval practice. Times are estimates, not a deadline; use the PDF pages to investigate unfamiliar concepts. Worked examples are illustrative unless explicitly labeled actual archived results. Try the questions before looking at the answer key.
+The system looks right on our own road videos. But is it right?
 
-**Actor:** A road user represented by the perception system, such as another vehicle, a cyclist or a pedestrian. This is not the actor (policy) in reinforcement learning.
+**[Overview](#overview)** · **[All 50 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_10_Expanded_Visual_Lessons.pdf)**
 
-## Study objective and phase map (3 min)
+## Overview
 
-Explain why access to abundant real-world video does not automatically provide ground truth, why world/image-space forecasting needs distinct targets, and how to evaluate computational scheduling with a frozen quality gate. Phase 10 was a real-world transfer investigation, not a full Tesla autonomy system.
+*Phase 10 is one milestone in a larger perception system, not a standalone solution.*
 
-Original pilot A–F covered intake, perception, temporal analysis and GMC auditing, extensions G–N addressed calibration feasibility, relative depth, motion, tracking, forecasting, robustness, human-reference protocol and downstream propagation. The final three workstreams A/B/C are **different labels**: A measurement truth, B forecasting, C computational efficiency. Do not conflate historical letters and final closure letters.
+**Research objective.** Test what can be said honestly about the system on real videos from the project owner's own car, where no correct answers exist.
 
-Tesla footage supplies real images from the user's vehicle; it does not supply verified calibration, synchronized independent metric actor trajectories, or exhaustive manually annotated boxes/masks. Historical nuScenes and BDD/CARLA controlled cohorts supplied limited complementary references. 420 archived camera files and 49,474 front sampled frames reported on the cover are intake/sample counts, not millions of independent labels. Chronological footage and repeated frames are correlated.
+**Pipeline relationship.**
 
-## Workstream A: Are our measurements telling the truth? (7 min)
+- **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/Study_Guide.md), tracking from [Phase 4](../phase-04/Study_Guide.md) and relative depth from [Phase 2](../phase-02/Study_Guide.md). Parts that need meters, such as [Phase 3](../phase-03/Study_Guide.md), [Phase 6](../phase-06/Study_Guide.md), [Phase 7](../phase-07/Study_Guide.md), [Phase 8](../phase-08/Study_Guide.md), cannot run on these videos, because the exact camera data are unknown.
+- **Provides:** A warning about how results are measured, which [Phase 11](../phase-11/Study_Guide.md) checks again. No new component goes into the pipeline.
 
-A sparse detector schedule can be compared against a dense execution of the same detector. That supplies agreement and useful engineering regression tests. It does not supply independent truth: if both executions miss the same pedestrian, the proxy may classify the schedule as consistent without detecting the real actor.
+**Methodology.** 49,474 images from the front camera were analyzed without changing any model. Some questions need correct answers. For these, the study went back to 58 labeled nuScenes scenes. Two proposed improvements had to meet limits that were fixed in advance.
 
-For eligible projected-reference boxes $N_{proj}$ and dense detector boxes $N_{dense}$,
+**Key findings.**
 
-$$R_{ref}=\frac{TP_{proj}}{N_{proj}},\qquad A_{proxy}=\frac{TP_{dense}}{N_{dense}}.$$
+| Question | Result | Decision |
+|---|---|---|
+| Does agreement with our own detector show what is really found? (labeled nuScenes scenes) | Agreement **81.6%**, really found **44.9%** | Agreement is not accuracy |
+| Can the detector run only when needed? | 5.7% less time, but 2.27 points less agreement (limit 2) | Not adopted |
+| Does adding back camera motion improve forecasts in the image? | Error rose from 20.6 to 23.7 pixels | Not adopted |
 
-The denominators are different reference populations and should not be combined or described as a bias estimate against physical Tesla truth. A match also depends on IoU/class/time eligibility. For projected reference, 3D annotations from time-synchronized nuScenes can be projected into cameras; visible extent, occlusion, projection and label definitions restrict the reference. Independent Tesla human annotation queues remained pending. Thus reference diagnostic and real Tesla proxy must keep separate labels.
+**Limitations.** There are no independent labels for the project owner's videos. So nobody knows how often the system is right on them. The many images come from only a few drives, and nothing here shows that the system is ready for the road.
 
-**Actual matched diagnostic:** 58 historical nuScenes scenes, seven logs, 2,327 keyframes; common odd frames =1,152. D2 (2 Hz scheduled measurements) matched 2,201 of 4,901 eligible projected boxes =44.91%; 3,382 of 4,143 dense detector proxy boxes =81.63%. Gap =36.72 percentage points. Dense detector reference recall =49.07%; jointly missed by D2 and dense =2,306/4,901 (~47.05%). Even leave-one-log-out comparisons left the gap large. This supports proxy optimism on the historical reference contract; it does not tell us the exact Tesla recall.
+New to the topic? Read the slides in order. They start from the basics and explain every term.
 
-**Illustrative counterexample:** 100 real actors, detector executes densely and sees 60. A sparse schedule recovers those exact 60, so agreement=100% against its proxy but recall=60% against the hypothetical complete reference. A second detector or more frequent execution is not automatically independent truth; reference labels and protocol matter.
+## Contents
 
-Measurement truth workflow: define target eligibility, sample frame/scene independently, match candidate to frozen labels, log TP/FP/FN and joint misses, separate zero eligible rows, and compare cluster-level uncertainty. Expand samples only if target uncertainty is actually addressed. More correlated detector outputs cannot manufacture independent ground truth.
+| Section | Slides | What you learn |
+|---|---|---|
+| [Getting oriented](#getting-oriented) | 1–4 | Which parts of the system can run on our own videos. |
+| [The recordings](#the-recordings) | 5–9 | What the recordings contain, and how scenes were chosen. |
+| [Measuring without a ruler](#measuring-without-a-ruler) | 10–16 | What can still be said when distances are unknown. |
+| [The camera moves too](#the-camera-moves-too) | 17–22 | How the movement of our own car disturbs the image. |
+| [Tracking and forecasting](#tracking-and-forecasting) | 23–32 | How tracks and forecasts behave with fewer measurements. |
+| [How honest is our yardstick?](#how-honest-is-our-yardstick) | 33–37 | Why agreement with our own detector is not the same as being right. |
+| [Two final tests](#two-final-tests) | 38–45 | Two last ideas, each with a limit fixed in advance. |
+| [Limits and hand-off](#limits-and-hand-off) | 46–50 | What is still needed, and what Phase 11 receives. |
+| [Quick reference](#quick-reference) | | Formulas, worked examples, practice questions and report pages |
 
-## Workstream B: Causal motion and coordinates (8 min)
+## Getting oriented
 
-Phase 7 predicts metric world positions with an anchor and motion history. On Tesla camera footage, image-space points/track centroids are measured in **pixels**, not meters. Camera egomotion, perspective, depth, object shape and detection box jitter affect pixel displacement. To restore coordinates, an estimated transform maps consecutive frame points to a common image reference. Correspondence methods include:
-- Lucas–Kanade optical flow: track local brightness patterns under small-motion and smoothness assumptions.
-- ORB/SIFT-style features: match salient keypoints; descriptors and matching/error filters determine support.
-- RANSAC robust fitting: sample geometric model candidates, choose a consensus of inlier matches; reject poor support rather than fabricating a transform.
+Which parts of the system can run on our own videos.
 
-A 2D affine/homography warp may describe image motion of an approximately planar surface or rotating camera, not exact vehicle 3D pose. Parallax produces depth-dependent motion. Causal chaining combines earlier transformations; each link adds error, and missing/poor transforms reduce eligible history. Never align using a future observation during live forecasting.
+![Slide 1: It looks right. But is it right?](slides/Phase_10_01_Purpose.webp)
 
-Forecast equation (Phase 7 CV):
+![Slide 2: Your route through this phase](slides/Phase_10_02_Roadmap.webp)
 
-$$\hat{\mathbf p}_k=\hat{\mathbf p}_0+\tau_k\hat{\mathbf v}_0.$$
+![Slide 3: Only half of the chain can run](slides/Phase_10_03_Pipeline.webp)
 
-Raw history can contain both target motion and camera motion, while restored coordinates may remove some apparent motion at the expense of transform error. At the future target time, evaluation must use the same coordinate convention. Metric-space error is in meters; pixel-space FDE is in pixels. Neither can be converted simply by one global multiplier without known depth/calibration.
+![Slide 4: Three kinds of evidence](slides/Phase_10_04_Evidence.webp)
 
-**Metric diagnostic:** 3,370 eligible anchors / seven historical logs, 3s matched displacement FDE: hold 3.779 m, standard KF 7.182, old gated KF 4.110, new robust gate 4.045, CV-HGB 2.850, LSTM 2.711. New gate beats old by 0.066 m, but paired interval spans zero and it loses stronger controls. No promotion. This is historical reference-supported diagnostic, not a Tesla trajectory metric.
+[Back to contents](#contents)
 
-**Tesla diagnostic:** 73 clips scanned, 21,748 common 2s candidate anchors, 15,941 matched after causal support/valid history filtering (63 contributing clips). Same 1s history: raw robust FDE 20.635 px, coordinate-restored robust 23.677 px. Difference +3.042 px, candidate worse in 54/63 clip means; leave-one-clip-out results preserve the conclusion. It beat some weaker KF controls but not the strong raw robust baseline. Independent future physical actor labels and verified ego pose are lacking, so this is detector-target agreement.
+## The recordings
 
-**Worked thought experiment:** a stationary pole moves 8 pixels due to ego camera motion; a real actor also moves 4 pixels relative to the pole. Raw apparent shift=12 pixels. Suppose a camera warp estimates 10 instead of 8 pixels. Restored estimate=2 pixels, error −2 from the intended relative motion. If the estimated warp is noisier than the original observation history's usefulness for forecasting the detector target, correction can hurt. This example is illustrative, not the measured Phase 10 transform.
+What the recordings contain, and how scenes were chosen.
 
-Temporal tests lowered rates and evaluated accepted motion chains. High single-step acceptance can hide low full-chain acceptance; a missing transform makes a composed history invalid. A lower cadence can increase frame-to-frame movement and decrease feature agreement. Do not interpret a surviving subset as overall improvement.
+![Slide 5: From 420 files to a usable set](slides/Phase_10_05_Funnel.webp)
 
-## Workstream C: Computational efficiency (7 min)
+![Slide 6: Choosing without peeking](slides/Phase_10_06_Choose.webp)
 
-Distinguish sampling, model inference, state update and export playback. At nominal 8 Hz, samples arrive every 125 ms; 4 Hz is 250 ms. A lower detector invocation rate need not lower the state update/forecast rate if states are propagated in between. Cached detections can be reused but their age must be explicit. Skipping inference is not skipping all work: decoding/preprocessing, segmentation, relative depth, state propagation, matching and export may remain.
+![Slide 7: 49,474 images are not 49,474 proofs](slides/Phase_10_07_Independent.webp)
 
-If reference agreement for baseline and candidate on common support is $q_B,q_C$ in percentage units,
+![Slide 8: Six very different moments](slides/Phase_10_08_Gallery.webp)
 
-$$\Delta_{loss}=q_B-q_C,\qquad s_t=\frac{t_B-t_C}{t_B}\cdot100\%.$$
+![Slide 9: Suspicious places](slides/Phase_10_09_Suspicious.webp)
 
-Percentage points are differences between percentages; relative speed saving is a percentage of baseline latency. For 128 ms → 121 ms, saving=5.47%, not 7%. An end-to-end loop at 128 ms cannot be assumed steady 8 Hz simply by nominal input timestamps; timing scope and throughput/concurrency must be considered.
+[Back to contents](#contents)
 
-**Actual frozen C results:** 73 clips, calibration 8 clips (3,825 nominal samples), frozen motion cue threshold 5.08776; evaluation 65 remaining clips, 31,104 samples and 147,612 dense-reference boxes.
+## Measuring without a ruler
 
-| Arm | Agreement | Loss vs D8 | Scoped detector/pipeline mean latency |
+What can still be said when distances are unknown.
+
+![Slide 10: A small near car or a large far one?](slides/Phase_10_10_Ambiguity.webp)
+
+![Slide 11: How much does a guess cost?](slides/Phase_10_11_Sensitivity.webp)
+
+![Slide 12: Do not trust '8 images per second'](slides/Phase_10_12_Clock.webp)
+
+![Slide 13: Near and far, but not how far](slides/Phase_10_13_Reldepth.webp)
+
+![Slide 14: If you cannot test truth, test stability](slides/Phase_10_14_Affine.webp)
+
+![Slide 15: Better in the background, worse on vehicles](slides/Phase_10_15_Stability.webp)
+
+![Slide 16: The program had the wrong pictures](slides/Phase_10_16_Wrongframe.webp)
+
+[Back to contents](#contents)
+
+## The camera moves too
+
+How the movement of our own car disturbs the image.
+
+![Slide 17: A pole that seems to run](slides/Phase_10_17_Egomotion.webp)
+
+![Slide 18: One movement for most points](slides/Phase_10_18_Ransac.webp)
+
+![Slide 19: Accepted and rejected in real images](slides/Phase_10_19_Cases.webp)
+
+![Slide 20: Smaller steps are easier](slides/Phase_10_20_Cadence.webp)
+
+![Slide 21: Three ways to find points again](slides/Phase_10_21_Methods.webp)
+
+![Slide 22: How rarely may we look?](slides/Phase_10_22_Lowrate.webp)
+
+[Back to contents](#contents)
+
+## Tracking and forecasting
+
+How tracks and forecasts behave with fewer measurements.
+
+![Slide 23: Tracks in a real scene](slides/Phase_10_23_Tracks.webp)
+
+![Slide 24: Measuring rarely, predicting often](slides/Phase_10_24_Rhythm.webp)
+
+![Slide 25: What happens with fewer looks?](slides/Phase_10_25_Mixed.webp)
+
+![Slide 26: Which change helped the tracker?](slides/Phase_10_26_Onefactor.webp)
+
+![Slide 27: A forecast inside the image](slides/Phase_10_27_Imgforecast.webp)
+
+![Slide 28: Five ways to continue a line](slides/Phase_10_28_Rules.webp)
+
+![Slide 29: The simple method wins, one fails badly](slides/Phase_10_29_Ranking.webp)
+
+![Slide 30: Mean 17, middle 0: who is right?](slides/Phase_10_30_Tail.webp)
+
+![Slide 31: A possible cause: subtracted, never added back](slides/Phase_10_31_Mismatch.webp)
+
+![Slide 32: The repair helps, but not enough](slides/Phase_10_32_Restore.webp)
+
+[Back to contents](#contents)
+
+## How honest is our yardstick?
+
+Why agreement with our own detector is not the same as being right.
+
+![Slide 33: Darker or blurred on purpose](slides/Phase_10_33_Corrupt.webp)
+
+![Slide 34: Fewer forecasts, same error](slides/Phase_10_34_Survivors.webp)
+
+![Slide 35: Two witnesses with the same blind spot](slides/Phase_10_35_Blindspot.webp)
+
+![Slide 36: 82% agreement, 45% found](slides/Phase_10_36_Proxytruth.webp)
+
+![Slide 37: 2,306 objects nobody saw](slides/Phase_10_37_Shared.webp)
+
+[Back to contents](#contents)
+
+## Two final tests
+
+Two last ideas, each with a limit fixed in advance.
+
+![Slide 38: Test 1: a new forecast in meters](slides/Phase_10_38_Gate.webp)
+
+![Slide 39: Better than yesterday, worse than the best](slides/Phase_10_39_Metric.webp)
+
+![Slide 40: Standing, slow, moving](slides/Phase_10_40_Regimes.webp)
+
+![Slide 41: Could it be chance?](slides/Phase_10_41_Bootstrap.webp)
+
+![Slide 42: The last attempt on our own videos](slides/Phase_10_42_Coordinate.webp)
+
+![Slide 43: Test 2: look more often only when needed](slides/Phase_10_43_Adaptive.webp)
+
+![Slide 44: 0.27 points too much](slides/Phase_10_44_Tradeoff.webp)
+
+![Slide 45: Why 29% fewer runs save only 6%](slides/Phase_10_45_Latency.webp)
+
+[Back to contents](#contents)
+
+## Limits and hand-off
+
+What is still needed, and what Phase 11 receives.
+
+![Slide 46: What a real answer key would need](slides/Phase_10_46_Answerkey.webp)
+
+![Slide 47: What worked, what failed, and why](slides/Phase_10_47_Worked_Failed.webp)
+
+![Slide 48: Limits you must know](slides/Phase_10_48_Limits.webp)
+
+![Slide 49: Check your understanding](slides/Phase_10_49_Check.webp)
+
+![Slide 50: What Phase 11 receives](slides/Phase_10_50_Handoff.webp)
+
+[Back to contents](#contents)
+
+## Quick reference
+
+This part keeps what is useful to look up, and what the slides do not cover or explain only in passing.
+
+### Agreement and recall are different
+
+| Measure | Compared with | Phase 10 result on nuScenes, 2 measurements per second |
+|---|---|---|
+| Agreement | Boxes from our own detector running on every image | 3,382 / 4,143 = 81.63% |
+| Recall | Objects marked by people | 2,201 / 4,901 = 44.91% |
+
+Both versions missed the same 2,306 objects, about 47%. Agreement cannot show this. The gap of 36.72 points is a warning, not a correction factor for our own videos.
+
+### The detector schedules
+
+| Schedule | Agreement | Loss | Time per image |
 |---|---:|---:|---:|
-| D8 | 92.3143% | — | 128.252 ms |
-| D6 | 89.9107% | 2.4036 pp | 122.272 ms |
-| D4 | 86.8459% | 5.4684 pp | 117.006 ms |
-| Adaptive 4→8 | 90.0408% | 2.2735 pp | 120.979 ms |
+| Always, 8 per second | 92.3143% | | 128.252 ms |
+| 6 per second | 89.9107% | 2.4036 points | 122.272 ms |
+| 4 per second | 86.8459% | 5.4684 points | 117.006 ms |
+| Adaptive, between 4 and 8 | 90.0408% | 2.2735 points | 120.979 ms |
 
-Adaptive reduced measurement calls ~29.10%; scoped mean timing saved ~5.67%, but failed the frozen pooled agreement loss $\le2$ pp criterion. A real paired timing test used 4 deterministic clips, 2 repeats per arm and 48 timed samples/run (warmup excluded); the timing sample is not the same as the quality cohort. CUDA synchronization and warmup matter. Segmentation + relative depth averaged 100.658 ms (78.49% of D8 scope), so detector scheduling alone cannot substantially eliminate the dominant work. Motion compensation, forecasting, matching/audit, export and deployment context were excluded from this timing; no full-pipeline FPS claim.
+The limit was a loss of 2 points, measured on 65 recordings. The time was measured on four recordings. It does not include motion compensation, forecasting or display, so it is not the speed of the complete system.
 
-**Engineering rule:** prioritize a hypothesis targeting the biggest remaining uncertainty: independent labels/pose and a true matched reference, fair causal baseline comparison, or a measured bottleneck. Do not perform arbitrary threshold sweeps on consumed development footage until a metric improves.
+### Points and percent
 
-## Retrieval practice (5 min)
+A loss from 92.31% to 90.04% is 2.27 percentage *points*. A time of 120.979 instead of 128.252 ms is a saving of 5.67 *percent*. These are different kinds of numbers.
+
+### Three tools for finding camera motion
+
+- **Optical flow (Lucas–Kanade):** follows small brightness patterns from one image to the next. It works best for small movements.
+- **Feature points (ORB, SIFT):** finds striking points and matches them by their appearance.
+- **RANSAC:** tries many possible movements and keeps the one that most points agree with. The other points are ignored.
+
+The estimated movement treats the scene as flat. Things at different distances shift differently, so an error remains. When several estimates are chained, their errors add up.
+
+### Rules to remember
+
+- **Reusing an old box is not a new measurement.** Its age must stay visible.
+- **Pixels are not meters.** Without exact camera data, one fixed factor cannot convert them.
+
+### Practice questions
 
 1. Compute the proxy/reference gap from 81.63% and 44.91%; can it be labeled Tesla true recall bias?
 2. How can a sparse schedule agree perfectly with a dense detector while both miss the same actor?
@@ -85,7 +243,8 @@ Adaptive reduced measurement calls ~29.10%; scoped mean timing saved ~5.67%, but
 7. If a 2 Hz detector is used but the state is updated at 8 Hz, are missing measurements at 6 Hz newly observed targets?
 8. Name two data needs before claiming true Tesla metric prediction accuracy.
 
-### Answer key
+<details>
+<summary><b>Show the answers</b></summary>
 
 1. 36.72 pp; no, denominators differ and reference is historical projected nuScenes, not Tesla labels.
 2. Shared detector errors; proxy is not independent physical truth.
@@ -96,7 +255,9 @@ Adaptive reduced measurement calls ~29.10%; scoped mean timing saved ~5.67%, but
 7. No; propagated/cached states are hypotheses or held measurements, not new evidence.
 8. Independent label/trajectory reference with synchronized calibration/ego pose; drive-level held-out split and eligible reference protocol.
 
-### Evidence navigation
+</details>
+
+### Where to find the evidence
 
 - [Report pp. 9–18](Technical_Report.pdf#page=9): original pilot, cohorts, motion/GMC and phase evolution.
 - [Report pp. 19–41](Technical_Report.pdf#page=19): expanded transfer G–N, calibration and downstream issues.
@@ -109,3 +270,7 @@ Adaptive reduced measurement calls ~29.10%; scoped mean timing saved ~5.67%, but
 - [Phase 10 final research disposition](../../V2/phase10_final_research_disposition.md) and [AB09–AB10 register](../phase-11/evidence/selected_controlled_ablation_register.csv).
 
 **Evidence note:** GitHub now includes the complete original PDF with its original visuals. The full individual figure archive and raw recordings remain on the workstation.
+
+### Image credits
+
+- **Road images** (slides 1, 8, 9, 13, 19, 23 and 27): recorded by the project owner's own car. Two license plates were pixelated.

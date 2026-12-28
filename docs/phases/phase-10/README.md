@@ -4,6 +4,19 @@
 
 *Concept illustration — Illustrates transfer of the perception pipeline to separate recorded real-vehicle observations. Not actual Tesla footage or independently ground-truthed results.*
 
+## Phase at a glance
+
+Phase 10 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test what can be said honestly about the system on real videos from the project owner's own car, where no correct answers exist. |
+| **Pipeline relationship** | **Builds on:** The parts that need only an image: segmentation from [Phase 1](../phase-01/README.md), tracking from [Phase 4](../phase-04/README.md) and relative depth from [Phase 2](../phase-02/README.md). Parts that need meters, such as [Phase 3](../phase-03/README.md), [Phase 6](../phase-06/README.md), [Phase 7](../phase-07/README.md), [Phase 8](../phase-08/README.md), cannot run on these videos, because the exact camera data are unknown.<br>**Provides:** A warning about how results are measured, which [Phase 11](../phase-11/README.md) checks again. No new component goes into the pipeline. |
+| **Methodology** | 49,474 images from the project owner's car were analyzed with unchanged models. Labeled nuScenes scenes served as a check. |
+| **Key findings** | On labeled scenes, tracks agreed with the project's own detector in **81.6%** of cases, but only **44.9%** of the real objects were found. Two proposed improvements missed their goals and were not adopted. |
+| **Limitations** | The videos have no independent labels, so the real accuracy on them is unknown. |
+
+## Research notes
 
 **Research question:** Test measurement truth, causal forecasts and detector scheduling on Tesla recordings and historical reference-supported diagnostics.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (30 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 50 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

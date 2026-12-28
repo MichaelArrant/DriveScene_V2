@@ -1,52 +1,224 @@
-# Phase 11 study guide — Cross-phase evidence synthesis and research validation
+# Phase 11 study guide: Cross-phase evidence synthesis
 
-**Target study time: 20 minutes**, including worked calculations and retrieval practice. Times are estimates, not a deadline; use the PDF pages to investigate unfamiliar concepts. Worked examples are illustrative unless explicitly labeled actual archived results. Try the questions before looking at the answer key.
+Which of our own conclusions can we defend?
 
-## Study objective (2 min)
+**[Overview](#overview)** · **[All 50 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_11_Expanded_Visual_Lessons.pdf)**
 
-Learn the difference between a large research archive and defensible evidence. Understand controlled comparisons, integrity hashes, conditional support, cluster-aware sensitivity, error propagation and the architecture decision register.
+## Overview
 
-Phase 11 is not another model. It reconciles Phases 1–10, preserves negative results, checks provenance and tests which conclusions survive plausible changes in aggregation/reference support. A "closed" research campaign can legitimately reject a candidate.
+*Phase 11 is one milestone in a larger perception system, not a standalone solution.*
 
-## Integrity and experimental reasoning (6 min)
+**Research objective.** Test whether the results of Phases 1 to 10 hold up when they are checked, recalculated and compared side by side.
 
-A hash such as SHA-256 is a deterministic digest of bytes. Matching a recorded digest confirms inspected bytes agree with the recorded file; it does not certify the file is scientifically correct, that a measurement is physical truth or that all raw sources exist. A repeated hash check on the same path is provenance verification, not another independent experimental sample.
+**Pipeline relationship.**
 
-A controlled contrast compares named baseline $B$ and candidate $C$ on matched reference support where feasible:
+- **Builds on:** The archived results of all earlier phases, from [Phase 1](../phase-01/Study_Guide.md) to [Phase 10](../phase-10/Study_Guide.md).
+- **Provides:** One documented decision per component and a list of open questions for [Phase 12](../phase-12/Study_Guide.md). It adds no new part to the pipeline.
 
-$$\Delta=\hat m_C-\hat m_B.$$
+**Methodology.** No model was trained. The archive was checked with digital fingerprints, and ten main comparisons were reviewed on matching data. Key results were recalculated with single drives left out, and forecast errors were split into their causes.
 
-For pooled counts, $\hat m=\frac{\sum_i n_i}{\sum_i d_i}$; equal-cluster average is the mean of $n_i/d_i$ over clusters with positive support. Both answer different questions. A candidate's favorable signed difference in one metric does not automatically satisfy a frozen multi-metric gate.
+**Key findings.**
 
-**Example:** three logs have control recall 90%, 60%, 40% with denominators 100,10,10. Pooled recall=(90+6+4)/120=83.33%; equal-log=(90+60+40)/3=63.33%. High pooled accuracy is dominated by one log. A log with zero support cannot contribute an individual rate.
+- **The archive is unchanged:** all 901 fingerprint checks passed, on 872 different files.
+- **Ten main comparisons:** four of the ten proposed changes were not adopted. The others were kept for research only, with their limits.
+- **The start matters most:** for the chosen Phase 7 forecast, the wrong starting position makes up **78%** of the average squared error. So better positions would help more than a better forecast network.
+- **Agreement is not accuracy:** the gap found in Phase 10 (36.7 points) stayed between 35.7 and 39.0 points when single drives were left out.
 
-Paired leave-one-log-out computes $\Delta_{-j}$ after omitting log $j$ from *both* arms. If sign flips, conclusion is sensitive to a cluster; stable sign does not prove independent generalization. A cluster bootstrap samples logs/scenes with replacement and recomputes paired contrast. Treat intervals as exploratory when logs are few/previously exposed; do not claim thousands of correlated frames are independent. Also distinguish exploratory diagnostics from predeclared hypothesis tests.
+**Limitations.** Checking old data again does not create new evidence. A matching fingerprint shows that a file is unchanged, not that it is correct. Independent labels, a new dataset and a complete run from raw image to final result are still missing.
 
-## Error propagation and worked example (5 min)
+New to the topic? Read the slides in order. They start from the basics and explain every term.
 
-Forecast pointwise error separates anchor and dynamics:
+## Contents
 
-$$\mathbf a=\hat{\mathbf p}_0-\mathbf p_0^*,\quad
-\mathbf d_k=(\hat{\mathbf p}_k-\hat{\mathbf p}_0)-(\mathbf p_k^*-\mathbf p_0^*),$$
-$$\|\mathbf e_k\|^2=\|\mathbf a\|^2+\|\mathbf d_k\|^2+2\mathbf a^\top\mathbf d_k.$$
+| Section | Slides | What you learn |
+|---|---|---|
+| [Getting oriented](#getting-oriented) | 1–5 | Why ten phases need a final check. |
+| [Checking the archive](#checking-the-archive) | 6–11 | What an archive check proves, and what it does not. |
+| [One comparison per phase](#one-comparison-per-phase) | 12–22 | The most important comparison of every phase. |
+| [When the yardstick is wrong](#when-the-yardstick-is-wrong) | 23–25 | Three cases in which the way of measuring gave a wrong picture. |
+| [Is the result stable?](#is-the-result-stable) | 26–32 | Whether the results change when single drives are left out. |
+| [Failures and their causes](#failures-and-their-causes) | 33–44 | Typical failures, and how an error travels through the system. |
+| [Decisions and limits](#decisions-and-limits) | 45–50 | What stays, what does not, and what is still missing. |
+| [Quick reference](#quick-reference) | | Formulas, worked examples, practice questions and report pages |
 
-Example: localization error $(3,0)$ m, displacement error $(-2,1)$ m. Squared contributions=9+5+2(−6)=2 m²; $\mathbf e=(1,1)$, magnitude $\sqrt2$ m. The cross term is negative: components partially cancel. If displacement instead $(2,1)$, cross term +12 and total=26. The latter's absolute error is large even though displacement error norm is equal. A change in absolute ADE alone cannot isolate motion accuracy.
+## Getting oriented
 
-This is a rigorous squared-vector identity, not an additive ADE decomposition. Phase 11 reconciled 18,002 method/window rows (matching stored positions) with max residual roughly $1.364\times10^{-12}$ m². That checks arithmetic, not independent performance.
+Why ten phases need a final check.
 
-## Results and architecture decision (4 min)
+![Slide 1: Ten phases, hundreds of numbers](slides/Phase_11_01_Purpose.webp)
 
-- **901/901 provenance checks**, 872 unique selected paths. 338 consolidated + 330 supplementary comparison/diagnostic rows are not 668 independent experiments.
-- 10 decision-level contrasts (AB01–10) recorded control, candidate, criterion, scope and decision. A controlled variable and a multi-component design bundle are explicitly different.
-- 4,658 heterogeneous failure-evidence records, not distinct incidents or denominator-normalized incidence.
-- D2 dense-proxy/projected-reference gap remained +35.67 to +39.02 pp after single-log omissions; new metric gate versus LSTM displacement FDE remained worse (+1.03 to +1.53 m); Tesla coordinate minus raw stayed +2.79 to +3.17 px under clip omissions.
-- Adaptive cadence remained outside its $2$ pp pooled criterion; no new promotion.
-- Phase 9 ellipse-membership correction reconciled previously overstated coverage; the old incorrect evaluated values are not authoritative.
-- 127 verified figures archive the original evidence and new derived visualizations. 14 historical cases lacking exact visual media were excluded rather than reconstructed falsely.
+![Slide 2: Your route through this phase](slides/Phase_11_02_Roadmap.webp)
 
-An architecture decision names the component kept for *research*, the rejected alternative and what new evidence could justify change. The honest boundary is no independent true Tesla reference, no universal forecasting generalization, and no full end-to-end deployment validation. Phase 12 is a separate integration/reproducibility problem. It is a mistake to reopen arbitrary parameters until an exposed metric becomes favorable.
+![Slide 3: How the phases depend on each other](slides/Phase_11_03_Pipeline.webp)
 
-## Retrieval practice (3 min)
+![Slide 4: Six words you need](slides/Phase_11_04_Words.webp)
+
+![Slide 5: Four questions to every result](slides/Phase_11_05_Questions.webp)
+
+[Back to contents](#contents)
+
+## Checking the archive
+
+What an archive check proves, and what it does not.
+
+![Slide 6: A fingerprint for a file](slides/Phase_11_06_Hashing.webp)
+
+![Slide 7: 901 of 901 fingerprints match](slides/Phase_11_07_Audit901.webp)
+
+![Slide 8: 668 rows are not 668 experiments](slides/Phase_11_08_Inventory.webp)
+
+![Slide 9: What is a fair comparison?](slides/Phase_11_09_Fair.webp)
+
+![Slide 10: Zero, or nothing at all?](slides/Phase_11_10_Zero.webp)
+
+![Slide 11: One table, two averages](slides/Phase_11_11_Averages.webp)
+
+[Back to contents](#contents)
+
+## One comparison per phase
+
+The most important comparison of every phase.
+
+![Slide 12: The ten main comparisons](slides/Phase_11_12_Ten.webp)
+
+![Slide 13: Phase 1: few lane pixels, poor overlap](slides/Phase_11_13_P1.webp)
+
+![Slide 14: Phase 2: better, but not everywhere](slides/Phase_11_14_P2.webp)
+
+![Slide 15: Phase 2: 39% better or 15% better?](slides/Phase_11_15_P2w.webp)
+
+![Slide 16: Phase 3: finding more cars on the map](slides/Phase_11_16_P3.webp)
+
+![Slide 17: Phase 4: no clear effect](slides/Phase_11_17_P4.webp)
+
+![Slide 18: Phase 5: more memory, more ghosts?](slides/Phase_11_18_P5.webp)
+
+![Slide 19: Phase 6: always include 'zero'](slides/Phase_11_19_P6.webp)
+
+![Slide 20: Phase 7: two errors in one forecast](slides/Phase_11_20_P7.webp)
+
+![Slide 21: Phase 8: smaller, but less often right](slides/Phase_11_21_P8.webp)
+
+![Slide 22: Phase 9: better on average, worse where it hurts](slides/Phase_11_22_P9.webp)
+
+[Back to contents](#contents)
+
+## When the yardstick is wrong
+
+Three cases in which the way of measuring gave a wrong picture.
+
+![Slide 23: 100% was an error in the scoring](slides/Phase_11_23_Ellipse.webp)
+
+![Slide 24: Two measures, two winners](slides/Phase_11_24_Ranking.webp)
+
+![Slide 25: Only the survivors were scored](slides/Phase_11_25_Survivors.webp)
+
+[Back to contents](#contents)
+
+## Is the result stable?
+
+Whether the results change when single drives are left out.
+
+![Slide 26: Leave one drive out](slides/Phase_11_26_Looidea.webp)
+
+![Slide 27: Agreement is still not truth](slides/Phase_11_27_Loogap.webp)
+
+![Slide 28: Draw the drives again](slides/Phase_11_28_Boot.webp)
+
+![Slide 29: The new forecast stays worse](slides/Phase_11_29_Loometric.webp)
+
+![Slide 30: The coordinate repair loses in every group](slides/Phase_11_30_Coord.webp)
+
+![Slide 31: The missed limit stays missed](slides/Phase_11_31_Cadence.webp)
+
+![Slide 32: Stable is not the same as proven](slides/Phase_11_32_Stable.webp)
+
+[Back to contents](#contents)
+
+## Failures and their causes
+
+Typical failures, and how an error travels through the system.
+
+![Slide 33: 4,658 entries, not 4,658 accidents](slides/Phase_11_33_Register.webp)
+
+![Slide 34: 38 cases under the microscope](slides/Phase_11_34_Cases.webp)
+
+![Slide 35: Case 1: 'free', although a car stands there](slides/Phase_11_35_Case3.webp)
+
+![Slide 36: A stricter rule, and its price](slides/Phase_11_36_Price.webp)
+
+![Slide 37: Case 2: too slow by 12 m/s](slides/Phase_11_37_Case6.webp)
+
+![Slide 38: Split the error: start and movement](slides/Phase_11_38_Split.webp)
+
+![Slide 39: The same calculation with squares](slides/Phase_11_39_Squares.webp)
+
+![Slide 40: Most of the error is there at the start](slides/Phase_11_40_Anchor.webp)
+
+![Slide 41: The start decides](slides/Phase_11_41_Scatter.webp)
+
+![Slide 42: Case 3: start and movement both wrong](slides/Phase_11_42_Case7.webp)
+
+![Slide 43: Case 4: right by accident](slides/Phase_11_43_Cancel.webp)
+
+![Slide 44: How an error travels through the system](slides/Phase_11_44_Travel.webp)
+
+[Back to contents](#contents)
+
+## Decisions and limits
+
+What stays, what does not, and what is still missing.
+
+![Slide 45: What stays, what does not](slides/Phase_11_45_Decisions.webp)
+
+![Slide 46: What is still missing](slides/Phase_11_46_Gaps.webp)
+
+![Slide 47: When should research stop?](slides/Phase_11_47_Stop.webp)
+
+![Slide 48: Limits you must know](slides/Phase_11_48_Limits.webp)
+
+![Slide 49: Check your understanding](slides/Phase_11_49_Check.webp)
+
+![Slide 50: What Phase 12 receives](slides/Phase_11_50_Handoff.webp)
+
+[Back to contents](#contents)
+
+## Quick reference
+
+This part keeps what is useful to look up, and what the slides do not cover or explain only in passing.
+
+### Two averages, two answers
+
+*Example with invented numbers:* a method finds 90 of 100 cars in drive A, 6 of 10 in drive B and 4 of 10 in drive C.
+
+- **Every car counts equally:** 100 / 120 = 83.3%.
+- **Every drive counts equally:** (90% + 60% + 40%) / 3 = 63.3%.
+
+The first value is dominated by drive A. A drive without any labeled car cannot have a rate at all. It is not 0%.
+
+### Splitting a forecast error exactly
+
+With the start error $`\mathbf a`$ and the movement error $`\mathbf d`$:
+
+```math
+\lVert\mathbf a+\mathbf d\rVert^2=\lVert\mathbf a\rVert^2+\lVert\mathbf d\rVert^2+2\,\mathbf a^\top\mathbf d
+```
+
+*Example:* a = (3, 0) m and d = (−2, 1) m. The parts are 9 + 5 − 12 = 2 m², so the whole error is only √2 ≈ 1.4 m. The two errors partly cancel. With d = (2, 1) m, the result is 9 + 5 + 12 = 26 m². The movement error has the same size, but the whole error is much larger.
+
+This works for squared errors only. Average distances cannot be added up in this way.
+
+### What a check proves
+
+| Check | It shows | It does not show |
+|---|---|---|
+| Fingerprint (SHA-256) matches | The file is unchanged | The content is correct |
+| Leaving one drive out | No single drive creates the result | The result holds on new drives |
+| Bootstrap over whole drives | How much the result varies between these drives | What happens on other roads |
+
+Images from one drive resemble each other. So whole drives are drawn again, not single images. With few drives, the resulting ranges are only a rough guide.
+
+### Practice questions
 
 1. What exactly does a successful SHA-256 recheck guarantee?
 2. Why are 901 checks not 901 independent samples?
@@ -55,7 +227,8 @@ An architecture decision names the component kept for *research*, the rejected a
 5. Is stable leave-one-clip-out performance evidence of independent held-out generalization?
 6. What is the difference between "no promotion" and "failed to finish research"?
 
-### Answer key
+<details>
+<summary><b>Show the answers</b></summary>
 
 1. Current inspected file bytes match the expected digest, subject to the recorded reference; not scientific validity.
 2. Some paths repeat; files and observations can be correlated, and provenance checks aren't experiments.
@@ -64,7 +237,9 @@ An architecture decision names the component kept for *research*, the rejected a
 5. No; it establishes descriptive robustness to one omission on the current cohort.
 6. A complete experiment may reject a candidate on its predefined gate. Research completion describes the investigation, not accepted deployment performance.
 
-### Evidence navigation
+</details>
+
+### Where to find the evidence
 
 - [Report pp. 4–10](Technical_Report.pdf#page=4): roadmap, study design and audit.
 - [Report pp. 10–38](Technical_Report.pdf#page=10): cross-phase matched evidence.
@@ -72,3 +247,7 @@ An architecture decision names the component kept for *research*, the rejected a
 - [Report pp. 44–47](Technical_Report.pdf#page=44): robustness, decision register and gaps.
 - [Individual evidence appendix](Technical_Report.pdf#page=48): figure plates.
 - [Figure index](Figure_Index.csv), [selected comparison register](evidence/selected_controlled_ablation_register.csv), [architecture register](evidence/architecture_decision_register.csv), [portable replay](../../REPRODUCIBILITY.md).
+
+### Image credits
+
+- **nuScenes** (slides 35, 37, 42 and 43): H. Caesar et al., [nuScenes: A multimodal dataset for autonomous driving](https://arxiv.org/abs/1903.11027), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The images were cropped, scaled and combined with DriveScene results. They stay under the same license.

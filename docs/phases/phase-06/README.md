@@ -4,6 +4,19 @@
 
 *Concept illustration — Estimating motion from changes in position over elapsed time. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 6 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether the speed and direction of a road user can be estimated from past camera observations only. This is what *causal* means: no look into the future. |
+| **Pipeline relationship** | **Builds on:** Named histories from [Phase 4](../phase-04/README.md) and positions based on the distances from [Phase 2](../phase-02/README.md). It uses only real sightings, not the remembered positions from [Phase 5](../phase-05/README.md).<br>**Provides:** The current velocity of each visible, tracked road user. [Phase 7](../phase-07/README.md) extends it into a forecast, and [Phase 8](../phase-08/README.md) studies how uncertain that forecast is. A speed is not yet a future path. |
+| **Methodology** | Classical estimators were compared with boosted decision trees that use only the last two seconds of real sightings. |
+| **Key findings** | On 58 new scenes, the learned model had an average velocity error of **1.08 m/s**, against 1.51 m/s for the control "nothing moves". Training on more scenes reduced its error by 21%. |
+| **Limitations** | Moving cars remain hard, with an average error of about 4 m/s. The final tests cover only five and seven recordings. |
+
+## Research notes
 
 **Research question:** Estimate the velocity and closing motion of actors (road users such as vehicles, cyclists or pedestrians) from historical genuine metric observations.
 
@@ -19,7 +32,7 @@
 
 ## Study
 
-[Open the dedicated study guide (20 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 47 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

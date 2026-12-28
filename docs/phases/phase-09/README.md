@@ -4,6 +4,19 @@
 
 *Concept illustration — CARLA simulation concept: illustrates a merging actor (a road user, here a vehicle) and spatial occupancy evidence. This is not a simulator screenshot, measured occupancy map, or calibrated motion envelope.*
 
+## Phase at a glance
+
+Phase 9 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test the frozen components of the earlier phases under controlled and dangerous situations, and find out which part fails first. |
+| **Pipeline relationship** | **Builds on:** All components from [Phase 1](../phase-01/README.md) to [Phase 8](../phase-08/README.md), unchanged.<br>**Provides:** Evidence about where the chain breaks. [Phase 10](../phase-10/README.md) continues with real videos and uses the original system, because the repair tested here was not approved. [Phase 11](../phase-11/README.md) includes the corrected results. |
+| **Methodology** | The unchanged system, a depth repair and a safety guard were tested in the CARLA simulator, with limits fixed in advance. |
+| **Key findings** | A depth repair cut the median position error from 12.8 m to **1.0 m**, but object surface wrongly called free rose from 6.5% to **18.1%** (limit 2%). A guard lowered it to 10.6%. Neither was adopted. |
+| **Limitations** | A simulator is not a real road, and both exams used the same simulated towns. |
+
+## Research notes
 
 **Research question:** Stress frozen perception and motion components under CARLA scenarios.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (25 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 49 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

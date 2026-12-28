@@ -4,6 +4,19 @@
 
 *Concept illustration — Semantic segmentation of road, drivable regions and lane markings. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 1 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether a neural network can label road and lane pixels well enough to support the later steps, which work in three dimensions. |
+| **Pipeline relationship** | **Builds on:** The first step of the pipeline. It works on the raw camera image. The segmentation model of the earlier DriveScene V1 is the baseline.<br>**Provides:** A road and lane mask for [Phase 3](../phase-03/README.md), which only calls ground free if this mask says it is road. [Phase 10](../phase-10/README.md) also runs the model on real road videos. The mask says what a pixel shows, not how far away it is. |
+| **Methodology** | Three segmentation models compared on 1,000 BDD100K development images, after training on up to 8,000 images. |
+| **Key findings** | On the same 1,000 development images, lane overlap (IoU) rose from 13.9% (V1) to 21.2% with more data and to **35.0%** with SegFormer-B2. |
+| **Limitations** | Lane overlap is still only about one third. These are development scores; the sealed images were never scored. |
+
+## Research notes
 
 **Research question:** Learn road, drivable-area and lane segmentation.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (15 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 48 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 

@@ -1,54 +1,238 @@
-# Phase 02 study guide — Camera calibration and metric depth
+# Phase 02 study guide: Metric geometry and depth
 
-**Target study time: 18 minutes**, including worked calculations and retrieval practice. Times are estimates, not a deadline; use the PDF pages to investigate unfamiliar concepts. Worked examples are illustrative unless explicitly labeled actual archived results. Try the questions before looking at the answer key.
+How far away is each thing that the camera sees, in meters?
 
-## Study objective (2 min)
+**[Overview](#overview)** · **[All 47 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_02_Expanded_Visual_Lessons.pdf)**
 
-Explain how a pixel and a depth estimate become a three-dimensional point; distinguish relative depth, metric depth, camera calibration, rigid transforms and the reference against which we measure error. The next occupancy phase depends on the physical scale established here.
+## Overview
 
-## Geometry (6 min)
+*Phase 2 is one milestone in a larger perception system, not a standalone solution.*
 
-A monocular camera projects 3D coordinates onto a 2D plane. In the ideal pinhole model, with camera-frame coordinates $(X,Y,Z)$ and intrinsic matrix
+**Research objective.** Test whether a single camera image can be turned into distances in meters, and measure how wrong those distances are.
 
-$$K=\begin{bmatrix} f_x&0&c_x\\0&f_y&c_y\\0&0&1\end{bmatrix},$$
+**Pipeline relationship.**
 
-$$u=f_xX/Z+c_x,\qquad v=f_yY/Z+c_y.$$
+- **Builds on:** The raw camera image, the known camera calibration and a public depth model. It does not need the result of Phase 1.
+- **Provides:** Distances for [Phase 3](../phase-03/Study_Guide.md), which combines them with road labels, detected objects and calibration to build a map. [Phase 5](../phase-05/Study_Guide.md), [Phase 6](../phase-06/Study_Guide.md) use them to place road users in the world. Depth alone does not describe the scene.
 
-Focal lengths have pixel units, principal point is in pixels; $Z$ is depth along the camera optical axis, not necessarily Euclidean range. If $Z$ is known,
+**Methodology.** The public model Depth Anything V2 was adapted to street scenes by retraining only its last part. Laser measurements (LiDAR) served for training and checking, never as an input. Two nuScenes scenes were kept back and used once for the final test.
 
-$$\mathbf p_c=ZK^{-1}[u,v,1]^\top.$$
+**Key findings.**
 
-The camera-to-reference transform is
+| Final test on two unseen scenes, 212,778 laser points | Before | After |
+|---|---|---|
+| Average depth error | 4.71 m | **2.86 m** (39% lower) |
+| Median depth error | 3.26 m | **0.67 m** |
+| Average error if every distance range counts equally | 8.12 m | 6.94 m |
 
-$$\mathbf p_r=R_{r\leftarrow c}\mathbf p_c+\mathbf t_{r\leftarrow c}.$$
+Most of the gain is close to the car.
 
-Rotation $R$ is orthonormal; translation $\mathbf t$ is metric. The inverse is $R^\top(\mathbf p_r-\mathbf t)$. Always label the direction of a transform; applying the inverse incorrectly can put objects behind the vehicle.
+**Limitations.** The adapted model became worse between 40 and 60 m: 9.9 m error before, 11.0 m after. The final test has only two scenes from one dataset and one camera setup. The result does not transfer to another camera without a new check.
 
-**Worked example (illustrative):** $f_x=f_y=800$, $c_x=640$, $c_y=360$, pixel $(u,v)=(800,440)$, and $Z=10$ m. Then $X=10(160/800)=2$ m, $Y=10(80/800)=1$ m. Euclidean distance is $\sqrt{2^2+1^2+10^2}\approx10.25$ m, not 10 m. If depth is overestimated by 20%, the reconstructed $X,Y,Z$ all scale by 1.2. This is why depth bias propagates into occupancy, velocity and forecasting.
+New to the topic? Read the slides in order. They start from the basics and explain every term.
 
-**Depth ambiguity:** one image cannot generally determine absolute scale without assumptions, calibration or metric reference. A pretrained depth network may provide a useful relative signal but its units and direction must be established. A scale/shift fit must respect the model's actual output convention (depth, inverse depth, or relative signal); these are not interchangeable. LiDAR projected into time-aligned camera images supplies sparse metric support, not a full dense depth label.
+## Contents
 
-## Calibration and evaluation (5 min)
+| Section | Slides | What you learn |
+|---|---|---|
+| [Getting oriented](#getting-oriented) | 1–3 | Why pixels are not meters, and how Phase 2 closes the gap. |
+| [The camera](#the-camera) | 4–10 | How a point in the world becomes a pixel, and how to go back. |
+| [Coordinate frames](#coordinate-frames) | 11–14 | How positions move between camera, car and world. |
+| [Depth from a network](#depth-from-a-network) | 15–18 | What a depth network can and cannot know from one image. |
+| [Checking against LiDAR](#checking-against-lidar) | 19–23 | How laser points show the size of the error. |
+| [Fixing the scale](#fixing-the-scale) | 24–34 | Three attempts to correct the distances, and the final test. |
+| [From depth to objects](#from-depth-to-objects) | 35–39 | From a depth image to the position of a vehicle. |
+| [Reading the gallery](#reading-the-gallery) | 40–43 | How to read the figures in the Phase 2 gallery. |
+| [Limits and hand-off](#limits-and-hand-off) | 44–47 | What worked, what failed, and what Phase 3 receives. |
+| [Quick reference](#quick-reference) | | Formulas, worked examples, practice questions and report pages |
 
-An illustrative scalar calibration is $\hat Z=as+b$ for model signal $s$. An ordinary least-squares fit minimizes $\sum_i(as_i+b-Z_i)^2$ on development points, not the final test. If an inverse-depth convention is more appropriate, a different transformation is necessary. This is the conceptual operation, not a blanket description of every Phase 2 fit.
+## Getting oriented
 
-$$\mathrm{MAE}=\frac{1}{N}\sum_i|\hat Z_i-Z_i|,\quad
-\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_i(\hat Z_i-Z_i)^2}.$$
+Why pixels are not meters, and how Phase 2 closes the gap.
 
-RMSE penalizes large deviations more. A range-stratified metric reveals near/far behavior. With $N_b$ points in bin $b$ and error mean $e_b$:
+![Slide 1: How far away is that car?](slides/Phase_02_01_Purpose.webp)
 
-$$\mathrm{MAE}_{point}=\frac{\sum_b N_b e_b}{\sum_bN_b},\qquad
-\mathrm{MAE}_{bin}=\frac1B\sum_b e_b.$$
+![Slide 2: The route through this tutorial](slides/Phase_02_02_Roadmap.webp)
 
-Point weighting describes the distribution of observed points; equal bin weighting gives each supported range equal importance. Neither is automatically "the truth." Sparse LiDAR matches are correlated across frames and scenes. Good pooled calibration is not proof that long-range error is acceptable.
+![Slide 3: Two answers are combined: direction and distance](slides/Phase_02_03_Pipeline.webp)
 
-**Exercise:** two bins contain 900 points with 1 m MAE and 100 points with 9 m MAE. Point-weighted MAE=1.8 m; equal-bin MAE=5 m. Both are mathematically correct. If safety-sensitive far objects are underrepresented, the pooled result hides an important regression.
+[Back to contents](#contents)
 
-## What DriveScene established (2 min)
+## The camera
 
-Phase 11 AB01 compared raw and adapted calibration on the same two frozen holdout scenes and 212,778 depth points. Pooled MAE changed **4.714 m → 2.856 m**. Relative reduction approximately 39.4%; far-range 40–60 m regression still limited the claim. This supports a research metric interface, not universal camera range accuracy. Tesla monocular signal cannot be converted to validated metric range merely by reusing nuScenes calibration.
+How a point in the world becomes a pixel, and how to go back.
 
-## Retrieval practice (3 min)
+![Slide 4: A pinhole camera is a machine for similar triangles](slides/Phase_02_04_Pinhole.webp)
+
+![Slide 5: Camera axes: X right, Y down, Z forward](slides/Phase_02_05_Camera_Axes.webp)
+
+![Slide 6: From a 3D point to a pixel](slides/Phase_02_06_Projection.webp)
+
+![Slide 7: Zoom: the camera axis does not hit the image center](slides/Phase_02_07_Principal.webp)
+
+![Slide 8: Backprojection: run the formula in reverse](slides/Phase_02_08_Backprojection.webp)
+
+![Slide 9: One pixel, endless possible depths](slides/Phase_02_09_Ambiguity.webp)
+
+![Slide 10: Depth errors grow into position errors](slides/Phase_02_10_Error_Growth.webp)
+
+[Back to contents](#contents)
+
+## Coordinate frames
+
+How positions move between camera, car and world.
+
+![Slide 11: Four frames, one physical point](slides/Phase_02_11_Frames.webp)
+
+![Slide 12: A rigid transform is a turn plus a shift](slides/Phase_02_12_Rigid.webp)
+
+![Slide 13: Checking our geometry against the official toolkit](slides/Phase_02_13_Transform_Check.webp)
+
+![Slide 14: LiDAR and camera do not fire at the same instant](slides/Phase_02_14_Timing.webp)
+
+[Back to contents](#contents)
+
+## Depth from a network
+
+What a depth network can and cannot know from one image.
+
+![Slide 15: Relative depth: only the order is meaningful](slides/Phase_02_15_Relative.webp)
+
+![Slide 16: How good is the ordering across many frames?](slides/Phase_02_16_Ordering.webp)
+
+![Slide 17: Inside Depth Anything V2 Metric](slides/Phase_02_17_Architecture.webp)
+
+![Slide 18: Reading a metric depth image](slides/Phase_02_18_Read_Depth.webp)
+
+[Back to contents](#contents)
+
+## Checking against LiDAR
+
+How laser points show the size of the error.
+
+![Slide 19: The reference: laser points painted on the photo](slides/Phase_02_19_Lidar.webp)
+
+![Slide 20: Four error numbers, computed by hand](slides/Phase_02_20_Metrics.webp)
+
+![Slide 21: First metric test: every dot is one laser point](slides/Phase_02_21_Scatter_First.webp)
+
+![Slide 22: Scenes, not frames, must be kept apart](slides/Phase_02_22_Splits.webp)
+
+![Slide 23: The downloaded model on eight development scenes](slides/Phase_02_23_Zeroshot.webp)
+
+[Back to contents](#contents)
+
+## Fixing the scale
+
+Three attempts to correct the distances, and the final test.
+
+![Slide 24: Attempt 1: multiply everything by one number](slides/Phase_02_24_Global_Cal.webp)
+
+![Slide 25: Why one number cannot work: the sign flips](slides/Phase_02_25_Signed_Bias.webp)
+
+![Slide 26: Attempt 2: bend the ruler with a monotonic curve](slides/Phase_02_26_Monotonic.webp)
+
+![Slide 27: Attempt 3: let the network relearn meters](slides/Phase_02_27_Supervision.webp)
+
+![Slide 28: The training loss works with ratios](slides/Phase_02_28_Silog.webp)
+
+![Slide 29: DriveScene's change: each distance range gets one vote](slides/Phase_02_29_Balancing.webp)
+
+![Slide 30: What was trained, exactly](slides/Phase_02_30_Training_Setup.webp)
+
+![Slide 31: Two runs, three epochs each: watch the far range](slides/Phase_02_31_Training_Curves.webp)
+
+![Slide 32: Choosing the model: average the ranges, not the points](slides/Phase_02_32_Selection.webp)
+
+![Slide 33: The one-time test on unseen scenes](slides/Phase_02_33_Holdout.webp)
+
+![Slide 34: What does a 2.9 m average really mean?](slides/Phase_02_34_Meaning.webp)
+
+[Back to contents](#contents)
+
+## From depth to objects
+
+From a depth image to the position of a vehicle.
+
+![Slide 35: From a depth image to one position per vehicle](slides/Phase_02_35_Object_Xyz.webp)
+
+![Slide 36: 336 vehicles: sideways good, forward poor](slides/Phase_02_36_Object_Results.webp)
+
+![Slide 37: An oracle test: which ingredient is to blame?](slides/Phase_02_37_Oracle.webp)
+
+![Slide 38: Would a different sampling rule help?](slides/Phase_02_38_Sampling.webp)
+
+![Slide 39: Surface is not center](slides/Phase_02_39_Surface_Center.webp)
+
+[Back to contents](#contents)
+
+## Reading the gallery
+
+How to read the figures in the Phase 2 gallery.
+
+![Slide 40: The six-panel figures, panel by panel](slides/Phase_02_40_Six_Panels.webp)
+
+![Slide 41: Zoom on panel F: the top view](slides/Phase_02_41_Zoom_Top.webp)
+
+![Slide 42: A good overlay can hide a bad distance](slides/Phase_02_42_Overlay_Hides.webp)
+
+![Slide 43: Six examples side by side: the error is not a constant](slides/Phase_02_43_Six_Cases.webp)
+
+[Back to contents](#contents)
+
+## Limits and hand-off
+
+What worked, what failed, and what Phase 3 receives.
+
+![Slide 44: What worked, what failed, and why](slides/Phase_02_44_Worked_Failed.webp)
+
+![Slide 45: What Phase 2 does not claim](slides/Phase_02_45_Limits.webp)
+
+![Slide 46: Check your understanding](slides/Phase_02_46_Check.webp)
+
+![Slide 47: What Phase 3 receives](slides/Phase_02_47_Handoff.webp)
+
+[Back to contents](#contents)
+
+## Quick reference
+
+This part keeps what is useful to look up, and what the slides do not cover or explain only in passing.
+
+### From a pixel to a point
+
+```math
+X=\frac{(u-c_x)\,Z}{f_x},\qquad Y=\frac{(v-c_y)\,Z}{f_y}
+```
+
+*Example with invented numbers:* focal lengths $`f_x=f_y=800`$ pixels, image center $`c_x=640`$, $`c_y=360`$. The pixel (800, 440) has a depth of 10 m. Then X = 160 · 10 / 800 = 2 m and Y = 80 · 10 / 800 = 1 m.
+
+- **Depth is not distance.** Depth $`Z`$ is measured along the camera axis. The straight distance to this point is √(2² + 1² + 10²) ≈ 10.25 m.
+- **A depth error scales everything.** If the depth is 20% too large, X, Y and Z are all 20% too large.
+
+### Changing the frame, and going back
+
+```math
+\mathbf p_r=R\,\mathbf p_c+\mathbf t,\qquad \mathbf p_c=R^\top(\mathbf p_r-\mathbf t)
+```
+
+Always note the direction of a transform. Using the wrong one can place objects behind the car.
+
+### Two averages, two answers
+
+*Example with invented numbers:* 900 near points have an error of 1 m, and 100 far points have an error of 9 m.
+
+| Average | Calculation | What it answers |
+|---|---|---|
+| Every point counts equally | (900 · 1 + 100 · 9) / 1,000 = 1.8 m | How wrong is a typical measured point? |
+| Every distance range counts equally | (1 + 9) / 2 = 5 m | How wrong is the model across all distances? |
+
+Both are correct. Report both, because the first one can hide a problem far away.
+
+### Check what a depth model puts out
+
+A model can return depth, one divided by depth (inverse depth), or only an order from near to far. A correction that fits one of these is wrong for the others.
+
+### Practice questions
 
 1. What do camera intrinsics describe versus extrinsics?
 2. Back-project pixel $(720,360)$ at $Z=8$ m for the camera in the worked example.
@@ -56,7 +240,8 @@ Phase 11 AB01 compared raw and adapted calibration on the same two frozen holdou
 4. Why would RMSE increase even when MAE falls?
 5. Which evaluation aggregation answers "what is the error for the most typical supported point" and which exposes equal range-bin performance?
 
-### Answers
+<details>
+<summary><b>Show the answers</b></summary>
 
 1. Intrinsics model image projection; extrinsics model rigid transform between coordinate frames.
 2. $(0.8,0,8)$ m in the camera frame.
@@ -64,7 +249,9 @@ Phase 11 AB01 compared raw and adapted calibration on the same two frozen holdou
 4. Fewer but larger outliers can dominate squared errors.
 5. Point-weighted versus equal-bin. Report both, plus support and range-specific results.
 
-### Evidence navigation
+</details>
+
+### Where to find the evidence
 
 - [Report pp. 5–7](Technical_Report.pdf#page=5): camera intrinsics and projection.
 - [Report pp. 10–14](Technical_Report.pdf#page=10): relative depth, transforms and projected LiDAR.
@@ -72,3 +259,7 @@ Phase 11 AB01 compared raw and adapted calibration on the same two frozen holdou
 - [Report pp. 25–29](Technical_Report.pdf#page=25): range/MAE results.
 - [Phase 11 pp. 11–13](../phase-11/Technical_Report.pdf#page=11): paired depth contrast and aggregation.
 - [AB01 register](../phase-11/evidence/selected_controlled_ablation_register.csv).
+
+### Image credits
+
+- **nuScenes** (slides 1, 7, 13, 15, 18, 19 and 40–43): H. Caesar et al., [nuScenes: A multimodal dataset for autonomous driving](https://arxiv.org/abs/1903.11027), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The images were cropped, scaled and combined with DriveScene results. They stay under the same license.

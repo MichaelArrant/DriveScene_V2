@@ -6,11 +6,18 @@ How should a driving system treat a car that the camera saw a moment ago but doe
 
 ## Overview
 
-**The problem.** A camera system regularly loses sight of other road users. A car can be hidden behind a truck, or the detector can simply miss it for a few frames. Forgetting it at once is risky. Remembering it forever fills the scene with cars that may no longer be there.
+*Phase 5 is one milestone in a larger perception system, not a standalone solution.*
 
-**The approach.** DriveScene keeps a separate memory record for each tracked road user. When a detection is missing, the record is kept for a limited time and labeled as a *hypothesis*, never as a new observation. Two policies were tested: a fixed time limit, and a small neural network that decides which hypotheses are worth keeping.
+**Research objective.** Test how long the system should remember a road user that is no longer detected, without presenting the memory as a new observation.
 
-**The main result.**
+**Pipeline relationship.**
+
+- **Builds on:** Named histories from [Phase 4](../phase-04/Study_Guide.md), positions based on the distances from [Phase 2](../phase-02/Study_Guide.md), and the current map from [Phase 3](../phase-03/Study_Guide.md).
+- **Provides:** A clear separation between "seen now" and "only remembered". The later phases rely on it: [Phase 6](../phase-06/Study_Guide.md), [Phase 7](../phase-07/Study_Guide.md) give no speed or forecast to a hidden car. The memory is a separate layer and never changes the map.
+
+**Methodology.** Each tracked road user has its own memory record. When a detection is missing, the record is kept for a limited time and labeled as a *hypothesis*. Two policies were tested on 25 held-out scenes: a fixed time limit, and a small neural network (the learned gate) that decides which hypotheses are worth keeping.
+
+**Key findings.**
 
 | Test on held-out driving scenes | Before | After | What it cost or gained |
 |---|---|---|---|
@@ -19,9 +26,9 @@ How should a driving system treat a car that the camera saw a moment ago but doe
 
 A guess is *supported* when the dataset labels confirm that the road user was still there. The second row also includes gaps that were created on purpose, so the two rows should not be compared with each other.
 
-**The biggest limitation.** A remembered car is a guess, not a confirmed car. The learned gate met its targets on average, but its uncertainty ranges (86.4–96.2% kept, 13.0–34.3% removed) reach below the targets of 90% and 20%. The 25 test scenes also come from only five recordings, and the project had used those recordings before. It is a research result, not a system ready for the road.
+**Limitations.** A remembered car is a guess, not a confirmed car. The learned gate met its targets on average, but its uncertainty ranges (86.4–96.2% kept, 13.0–34.3% removed) reach below the targets of 90% and 20%. The 25 test scenes also come from only five recordings, and the project had used those recordings before. It is a research result, not a system ready for the road.
 
-New to the topic? Read the slides in order. They start from the basics and explain every term. An *actor* here means a road user such as a car, a cyclist or a pedestrian.
+New to the topic? Read the slides in order. They start from the basics and explain every term. An *actor* on the slides means a road user such as a car, a cyclist or a pedestrian.
 
 ## Contents
 

@@ -4,6 +4,19 @@
 
 *Concept illustration — Predicted centers of actors (road users such as vehicles, cyclists or pedestrians) and illustrative uncertainty ellipses at future horizons. Not an experimental output.*
 
+## Phase at a glance
+
+Phase 8 is one milestone in a larger perception system, not a standalone solution.
+
+| | |
+|---|---|
+| **Research objective** | Test whether each forecast can get a region that contains the real path in at least 90 of 100 cases, and whether that region is useful as a warning. |
+| **Pipeline relationship** | **Builds on:** The forecasts from [Phase 7](../phase-07/README.md), which use the velocity from [Phase 6](../phase-06/README.md). Phase 8 does not improve them. It measures their errors.<br>**Provides:** Frozen regions that [Phase 9](../phase-09/README.md) tests under controlled conditions and [Phase 11](../phase-11/README.md) reviews. They describe how uncertain a position is, not how likely a collision is. |
+| **Methodology** | Region sizes were learned from forecast errors on earlier drives, then frozen and tested on 14 other drives. |
+| **Key findings** | The chosen regions contained the whole path in **93.0%** of 7,892 forecasts (target 90%) and were 18% smaller than one ellipse for all. As a warning they failed: 56% of the harmless cases were flagged. |
+| **Limitations** | The regions are very large (607 m² on average), the test drives were not completely new, and the result is not a collision probability. |
+
+## Research notes
 
 **Research question:** Represent future trajectory uncertainty with geometric regions and assess sharpness/coverage.
 
@@ -17,7 +30,7 @@
 
 ## Study
 
-[Open the dedicated study guide (25 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 49 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 
