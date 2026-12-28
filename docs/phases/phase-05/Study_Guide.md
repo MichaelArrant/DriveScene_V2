@@ -225,7 +225,7 @@ A prediction must never reset the age. Otherwise the memory would never end.
 
 If the speed is uncertain, the position becomes more uncertain with every moment that passes. For a car assumed to move at constant speed, ignoring other sources of error:
 
-$$P_{pp}(\Delta t)=P_{pp}(0)+P_{vv}\,\Delta t^2$$
+$$P_{pp}(\Delta t)=P_{pp}(0)+P_{vv} \Delta t^2$$
 
 Here $P_{pp}$ is the variance (squared uncertainty) of the position and $P_{vv}$ that of the speed. *Example with invented numbers:* starting with 1 m² and 4 m²/s², the position variance is 2 m² after 0.5 s and 17 m² after 2 s. This explains the general effect. The fixed memory policy in Phase 5 keeps the last point and does not predict motion (slide 42).
 
