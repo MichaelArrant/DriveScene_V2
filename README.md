@@ -73,7 +73,7 @@ Explore the [visual galleries](docs/VISUALS.md), open a phase overview, then con
 
 ## Research phases and reports
 
-| Phase | Research area | Visuals | Phase overview | PDF |
+| Phase | Research area | Visuals | Phase overview | Report / PDF |
 |---:|---|---|---|---|
 | | **Develop the perception components (1–8)** | | | |
 | 1 | Semantic perception | [Gallery](docs/phases/phase-01/Visuals.md) | [Overview](docs/phases/phase-01/README.md) | [PDF · 31 pages](docs/phases/phase-01/Technical_Report.pdf) |
