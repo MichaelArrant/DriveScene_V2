@@ -17,7 +17,7 @@
 
 ## Study
 
-[Open the dedicated study guide (15 min)](Study_Guide.md) — algorithms, mathematical explanations, worked examples, retrieval practice and report references.
+[Open the study guide](Study_Guide.md) — a short overview, all 49 slides on one page, and a quick reference with practice questions.
 
 ## Visual demonstrations
 
