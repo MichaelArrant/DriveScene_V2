@@ -2,6 +2,8 @@
 
 **Target study time: 15 minutes**, including worked calculations and retrieval practice. Times are estimates, not a deadline; use the PDF pages to investigate unfamiliar concepts. Worked examples are illustrative unless explicitly labeled actual archived results. Try the questions before looking at the answer key.
 
+**[Open the expanded visual tutorial (PDF, 49 slides, review edition)](DriveScene_V2_Phase_05_Expanded_Visual_Lessons.pdf)** — an illustrated, step-by-step lesson covering the prerequisites, geometry, occupancy grid, actor memory and evaluation. This written guide remains the quick reference.
+
 **Actor:** A road user represented by the perception system, such as another vehicle, a cyclist or a pedestrian. This is not the actor (policy) in reinforcement learning.
 
 ## Study objective (2 min)
