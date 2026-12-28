@@ -22,6 +22,8 @@ The phase reports, code, results, configurations and archive retain their existi
 - [AI handoff](../AI_HANDOFF.md) — context for continuing the project with another AI.
 - [Phase 12 — Integration and reproducibility (unfinished)](phases/phase-12/README.md)
 
+- [Archived research collections](ARCHIVED_VISUAL_COLLECTIONS.md) — original visual galleries and figure counts by phase.
+
 ## Older development files
 
 - [Archived research and utility scripts](../archive/workstation_source/README.md)
