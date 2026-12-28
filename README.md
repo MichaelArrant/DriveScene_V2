@@ -61,15 +61,10 @@ The four headline findings come from simulation, a development split or nuScenes
 
 ## Start here
 
-Explore the [11 research phases](docs/VISUALS.md), open a phase overview, then consult its study guide or technical report. The [structured study plan](docs/STUDY_PLAN.md) follows the phases in order.
+DriveScene V2 consists of 11 interconnected research phases, progressing from image-level perception to spatial representation, temporal reasoning, trajectory forecasting, and system-level evaluation.
 
-**For the headline research findings above, start with:**
-
-- **[Phase 1](docs/phases/phase-01/README.md):** Lane segmentation and the comparison of DeepLabV3 with SegFormer-B2.
-- **[Phase 9](docs/phases/phase-09/README.md):** Controlled evaluation of earlier components in CARLA, the depth/occupancy trade-off, and uncertainty-coverage auditing.
-- **[Phase 10](docs/phases/phase-10/README.md):** Evaluation of earlier components on recorded real-vehicle footage, measurement validity, and detector scheduling.
-
-**For deeper context:** [Phase 7](docs/phases/phase-07/README.md) examines causal trajectory forecasting; [Phase 11](docs/phases/phase-11/README.md) synthesizes the completed investigations and their limitations.
+- **Explore the research:** [Browse all 11 phases](docs/VISUALS.md) and their individual contributions.
+- **Learn how the system works:** Follow the [structured study plan](docs/STUDY_PLAN.md) in phase order, starting with the fundamentals.
 
 ## Research Documentation
 
