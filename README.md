@@ -42,9 +42,23 @@ Across the investigations, one pattern emerged: improvements in individual compo
 
 ## Core perception pipeline
 
-![Conceptual perception architecture: detections feed association and geometry; metric and temporal state inform forecasting and uncertainty](docs/assets/readme/architecture.png)
+![DriveScene V2 core perception pipeline: road segmentation, metric depth, detection, occupancy, tracking, memory, velocity, trajectory prediction and uncertainty](docs/assets/readme/architecture.png)
 
-*Simplified position-to-forecast research interfaces (Phase 9, Fig. 9.0B); reference information is for evaluation or supervision, not an inference input.*
+*Conceptual research architecture and data relationships; not a validated road-ready driving system.*
+
+### Core Models and Algorithms
+
+| Phase | Model / Algorithm | Purpose |
+|---|---|---|
+| 1 | **SegFormer-B2** — vision transformer | Road and lane segmentation |
+| 2 | **Depth Anything V2** — vision transformer-based model | Metric depth estimation |
+| V1 | **YOLOv8m** — convolutional neural network | Object detection |
+| 3 | **Custom-developed occupancy mapping algorithm** | Top-down spatial representation |
+| 4 | **Custom-developed object tracking algorithm** | Object identity tracking across frames |
+| 5 | **Custom-developed persistent memory algorithm** | Retention of temporarily undetected road users |
+| 6 | **Kalman filtering and gradient boosting** | Velocity estimation |
+| 7 | **Constant-velocity forecasting and LSTM (evaluated)** | Future trajectory prediction |
+| 8 | **Custom implementation of calibrated uncertainty regions** | Quantifying forecast uncertainty |
 
 <details>
 <summary>See a real simulation example: predicted occupancy vs. reference</summary>
