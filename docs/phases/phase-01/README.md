@@ -30,7 +30,7 @@ Phase 1 is one milestone in a larger perception system, not a standalone solutio
 
 ## Study
 
-[Open the study guide](Study_Guide.md) — a short overview, all 48 slides on one page, and a quick reference with practice questions.
+[Open the study guide](Study_Guide.md): a detailed, step-by-step guide that starts from zero and walks you through how this phase works. It has all 48 slides on one page, plus a quick reference with practice questions.
 
 ## Visual demonstrations
 

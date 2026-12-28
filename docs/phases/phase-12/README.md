@@ -26,7 +26,7 @@ Phase 12 is one milestone in a larger perception system, not a standalone soluti
 
 ## Study
 
-[Open the study guide](Study_Guide.md) — how to plan a fair test of the complete pipeline, with practice questions.
+[Open the study guide](Study_Guide.md): a step-by-step guide to planning a fair test of the complete pipeline, with practice questions. Phase 12 has no slides or results yet.
 
 ## Visual demonstrations
 
