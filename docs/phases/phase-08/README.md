@@ -28,19 +28,19 @@ Phase 8 is one milestone in a larger perception system, not a standalone solutio
 
 **What this does not prove:** Geometric membership/coverage is not a probability of safe motion.
 
-## Study
+## Phase Study Guide
 
-[Open the study guide](Study_Guide.md): a detailed, step-by-step guide that starts from zero and walks you through how this phase works. It has all 49 slides on one page, plus a quick reference with practice questions.
+[Open the Phase Study Guide](Study_Guide.md): a detailed, step-by-step guide that starts from zero and walks you through how this phase works. It has all 49 slides on one page, plus a quick reference with practice questions.
 
 ## Visual demonstrations
 
 [Open screenshots, figures and annotated videos](Visuals.md).
 
-## Evidence and navigation
-- [PDF generation code](Report_Source.md) — scripts and editable files used to build the report.
-- [Technical report (PDF)](Technical_Report.pdf) — 68 original page positions. Research report.
-- [Project log](Project_Log.md)
+## Research Documentation
+- [Technical Research Report (PDF)](Technical_Report.pdf) — detailed documentation of the methodology, experimental configurations, quantitative results, and engineering decisions.
+- [Historical project log](Project_Log.md)
 - [Source code](Source_Code.md) — file-by-file purpose, interface and research roles.
+- [PDF generation code](Report_Source.md) — scripts and editable files used to build the report.
 - [Raw data (numerical data, plot inputs and results)](Data_and_Results.md) — saved experimental measurements and plot inputs; raw sensor recordings are not included.
 - [Experiment comparison summary](../phase-11/evidence/selected_controlled_ablation_register.csv) — selected controlled comparisons from across the research phases; aggregate results, not separate raw trials.
 
