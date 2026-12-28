@@ -2,6 +2,34 @@
 
 [Project homepage](../README.md)
 
+## Phase documentation
+
+### Develop the perception components (1–8)
+
+- [Phase 01 — Semantic perception](phases/phase-01/Research_Documentation.md)
+- [Phase 02 — Metric geometry and depth](phases/phase-02/Research_Documentation.md)
+- [Phase 03 — Occupancy evidence](phases/phase-03/Research_Documentation.md)
+- [Phase 04 — Temporal object tracking](phases/phase-04/Research_Documentation.md)
+- [Phase 05 — Persistent state](phases/phase-05/Research_Documentation.md)
+- [Phase 06 — Causal velocity](phases/phase-06/Research_Documentation.md)
+- [Phase 07 — Future trajectories](phases/phase-07/Research_Documentation.md)
+- [Phase 08 — Uncertainty regions](phases/phase-08/Research_Documentation.md)
+
+### Evaluate the developed components (9–10)
+
+- [Phase 09 — Simulation transfer](phases/phase-09/Research_Documentation.md)
+- [Phase 10 — Real-world transfer](phases/phase-10/Research_Documentation.md)
+
+### Audit and synthesize the evidence (11)
+
+- [Phase 11 — Cross-phase evidence synthesis](phases/phase-11/Research_Documentation.md)
+
+### Final integration (12)
+
+- [Phase 12 — Integration and reproducibility (unfinished)](phases/phase-12/Research_Documentation.md)
+
+## Cross-phase documentation
+
 - [Visual galleries](VISUALS.md)
 - [Study plan](STUDY_PLAN.md)
 - [Source code by phase](SOURCE_CODE.md)
@@ -20,7 +48,6 @@ The phase reports, code, results, configurations and archive retain their existi
 
 - [Report verification index](REPORT_INDEX.csv) — PDF page counts, hashes, and restoration status.
 - [AI handoff](../AI_HANDOFF.md) — context for continuing the project with another AI.
-- [Phase 12 — Integration and reproducibility (unfinished)](phases/phase-12/README.md)
 
 - [Archived research collections](ARCHIVED_VISUAL_COLLECTIONS.md) — original visual galleries and figure counts by phase.
 
