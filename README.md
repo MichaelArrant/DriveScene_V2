@@ -4,7 +4,7 @@
 
 **Michael Arrant | Independent camera-centric perception research**
 
-**[Explore the visual galleries](docs/VISUALS.md)** — 11 Completed Phases, concept covers, archived screenshots, and available videos.
+**[Explore the 11 Research Phases](docs/VISUALS.md)** — phase overviews, study guides, and research documentation.
 
 DriveScene V2 is an independent engineering research project investigating how camera-based perception components combine into a scene representation, from segmentation and depth to tracking, forecasting and uncertainty.
 
@@ -61,7 +61,7 @@ The four headline findings come from simulation, a development split or nuScenes
 
 ## Start here
 
-Explore the [visual galleries](docs/VISUALS.md), open a phase overview, then consult its study guide or technical report. The [structured study plan](docs/STUDY_PLAN.md) follows the phases in order.
+Explore the [11 research phases](docs/VISUALS.md), open a phase overview, then consult its study guide or technical report. The [structured study plan](docs/STUDY_PLAN.md) follows the phases in order.
 
 **For the headline research findings above, start with:**
 
@@ -71,43 +71,6 @@ Explore the [visual galleries](docs/VISUALS.md), open a phase overview, then con
 
 **For deeper context:** [Phase 7](docs/phases/phase-07/README.md) examines causal trajectory forecasting; [Phase 11](docs/phases/phase-11/README.md) synthesizes the completed investigations and their limitations.
 
-## Research phases and reports
+## Research Documentation
 
-| Phase | Research area | Visuals | Phase overview | Report / PDF |
-|---:|---|---|---|---|
-| | **Develop the perception components (1–8)** | | | |
-| 1 | Semantic perception | [Gallery](docs/phases/phase-01/Visuals.md) | [Overview](docs/phases/phase-01/README.md) | [PDF · 31 pages](docs/phases/phase-01/Technical_Report.pdf) |
-| 2 | Metric geometry and depth | [Gallery](docs/phases/phase-02/Visuals.md) | [Overview](docs/phases/phase-02/README.md) | [PDF · 45 pages](docs/phases/phase-02/Technical_Report.pdf) |
-| 3 | Occupancy evidence | [Gallery](docs/phases/phase-03/Visuals.md) | [Overview](docs/phases/phase-03/README.md) | [PDF · 29 pages](docs/phases/phase-03/Technical_Report.pdf) |
-| 4 | Temporal object tracking | [Gallery](docs/phases/phase-04/Visuals.md) | [Overview](docs/phases/phase-04/README.md) | [PDF · 96 pages](docs/phases/phase-04/Technical_Report.pdf) |
-| 5 | Persistent state | [Gallery](docs/phases/phase-05/Visuals.md) | [Overview](docs/phases/phase-05/README.md) | [PDF · 87 pages](docs/phases/phase-05/Technical_Report.pdf) |
-| 6 | Causal velocity | [Gallery](docs/phases/phase-06/Visuals.md) | [Overview](docs/phases/phase-06/README.md) | [PDF · 116 pages](docs/phases/phase-06/Technical_Report.pdf) |
-| 7 | Future trajectories | [Gallery](docs/phases/phase-07/Visuals.md) | [Overview](docs/phases/phase-07/README.md) | [PDF · 81 pages](docs/phases/phase-07/Technical_Report.pdf) |
-| 8 | Uncertainty regions | [Gallery](docs/phases/phase-08/Visuals.md) | [Overview](docs/phases/phase-08/README.md) | [PDF · 68 pages](docs/phases/phase-08/Technical_Report.pdf) |
-| | **Evaluate the developed components (9–10)** | | | |
-| 9 | Controlled simulation evaluation (CARLA) | [Gallery](docs/phases/phase-09/Visuals.md) | [Overview](docs/phases/phase-09/README.md) | [PDF · 140 pages](docs/phases/phase-09/Technical_Report.pdf) |
-| 10 | Real-world camera evaluation and measurement diagnostics | [Gallery](docs/phases/phase-10/Visuals.md) | [Overview](docs/phases/phase-10/README.md) | [PDF · 228 pages](docs/phases/phase-10/Technical_Report.pdf) |
-| | **Audit and synthesize the evidence (11)** | | | |
-| 11 | Cross-phase evidence synthesis | [Gallery](docs/phases/phase-11/Visuals.md) | [Overview](docs/phases/phase-11/README.md) | [PDF · 142 pages](docs/phases/phase-11/Technical_Report.pdf) |
-| | **Final integration** | | | |
-| 12 | Integration and reproducibility | [Gallery](docs/phases/phase-12/Visuals.md) | [Overview](docs/phases/phase-12/README.md) | Not final |
-
-## Find code, data and documentation
-
-Use the phase table above for individual reports and explanations. [Browse all documentation](docs/README.md).
-
-- [Source code by phase](docs/SOURCE_CODE.md) — algorithm implementations, experimental scripts and configuration.
-- [Raw data (numerical data, plot inputs and results)](docs/DATA_AND_RESULTS.md) — measurements and result tables, not full sensor recordings.
-- [PDF and figure generation code](docs/REPORT_SOURCES.md) — retained Python, plotting scripts and LaTeX.
-- [How to reproduce results](docs/REPRODUCIBILITY.md) — tested numerical checks and full-rerun requirements.
-- [Files and data inventory](docs/ARTIFACT_INVENTORY.md) — tracked and local-only artifacts. Full reports and selected visuals are included; raw camera recordings, bulk datasets and model checkpoints remain local unless explicitly listed. Dataset use is subject to source terms.
-- [Report verification index](docs/REPORT_INDEX.csv) — PDF page counts, hashes, and restoration status.
-- [Research roadmap](docs/ROADMAP.md) — progression, decisions and remaining integration work.
-- [AI handoff](AI_HANDOFF.md) — context for continuing the project with another AI.
-
-### Older development files
-
-- [Archived research and utility scripts](archive/workstation_source/README.md)
-- [Archived Git versions](docs/CHECKPOINTS.md)
-- [Older V2 files](docs/V2/README.md)
-- [DriveScene V1](https://github.com/MichaelArrant/DriveScene_V1)
+[Browse all research documentation](docs/README.md) — source code, experimental data, reproduction instructions, and supporting documentation.
