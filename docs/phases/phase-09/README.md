@@ -44,3 +44,5 @@ Phase 9 is one milestone in a larger perception system, not a standalone solutio
 - [Browse Phase 9 Documentation](Research_Documentation.md) — project history, source code, experimental data, and supporting evidence.
 
 This public report removes local path text where detected; original report remains unchanged locally.
+
+[Back to Research Phases](../../VISUALS.md)

@@ -44,3 +44,5 @@ Phase 11 is one milestone in a larger perception system, not a standalone soluti
 - [Browse Phase 11 Documentation](Research_Documentation.md) — project history, source code, experimental data, and supporting evidence.
 
 **Public-edition disclosure:** original 142 page positions preserved; images withheld on 11 pages. Local filesystem path text redacted. The local full original remains the authoritative visual record.
+
+[Back to Research Phases](../../VISUALS.md)
