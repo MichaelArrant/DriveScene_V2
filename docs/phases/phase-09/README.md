@@ -32,9 +32,12 @@ Phase 9 is one milestone in a larger perception system, not a standalone solutio
 
 [Open the Phase Study Guide](Study_Guide.md): a detailed, step-by-step guide that starts from zero and walks you through how this phase works. It has all 49 slides on one page, plus a quick reference with practice questions.
 
+<!-- Temporarily hidden from the phase overview; visual gallery retained.
 ## Visual demonstrations
 
 [Open screenshots, figures and annotated videos](Visuals.md).
+
+-->
 
 ## Research Documentation
 - [Technical Research Report (PDF)](Technical_Report.pdf) — detailed documentation of the methodology, experimental configurations, quantitative results, and engineering decisions.
