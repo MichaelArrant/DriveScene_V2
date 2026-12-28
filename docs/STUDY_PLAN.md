@@ -1,21 +1,21 @@
 # DriveScene V2 — Study plan
 
-These are active learning lessons, not just short phase summaries. Work the equations by hand and attempt the retrieval questions before looking at answers. Read the linked report pages where you need deeper explanation. **Completed phases: 236 minutes (3 h 56 min), plus 15 min Phase 12 preparation.** Phase 12 is explicitly not a completed experimental phase.
+These are active learning lessons, not just short phase summaries. Work the equations by hand and attempt the retrieval questions before looking at answers. Read the linked report pages where you need deeper explanation. Phase 12 is explicitly not a completed experimental phase.
 
-| Phase | Topic | Target time |
-|---:|---|---:|
-| 1 | [Semantic segmentation](phases/phase-01/Study_Guide.md) | 15 min |
-| 2 | [Camera calibration and metric depth](phases/phase-02/Study_Guide.md) | 18 min |
-| 3 | [Occupancy evidence and temporal carry](phases/phase-03/Study_Guide.md) | 18 min |
-| 4 | [Multi-object tracking and the Kalman filter](phases/phase-04/Study_Guide.md) | 25 min |
-| 5 | [Persistence, missing observations and state memory](phases/phase-05/Study_Guide.md) | 15 min |
-| 6 | [Causal velocity, closing rate and learned estimation](phases/phase-06/Study_Guide.md) | 20 min |
-| 7 | [Causal trajectory forecasting](phases/phase-07/Study_Guide.md) | 25 min |
-| 8 | [Forecast uncertainty, ellipses and geometric risk](phases/phase-08/Study_Guide.md) | 25 min |
-| 9 | [Simulation transfer, domain shift and evidence-driven failure analysis](phases/phase-09/Study_Guide.md) | 25 min |
-| 10 | [Real-world Tesla transfer: measurement truth, forecasting and cadence](phases/phase-10/Study_Guide.md) | 30 min |
-| 11 | [Cross-phase evidence synthesis and research validation](phases/phase-11/Study_Guide.md) | 20 min |
-| 12 | [Integration and reproducibility — preparation only](phases/phase-12/Study_Guide.md) | 15 min |
+| Phase | Topic |
+|---:|---|
+| 1 | [Semantic segmentation](phases/phase-01/Study_Guide.md) |
+| 2 | [Camera calibration and metric depth](phases/phase-02/Study_Guide.md) |
+| 3 | [Occupancy evidence and temporal carry](phases/phase-03/Study_Guide.md) |
+| 4 | [Multi-object tracking and the Kalman filter](phases/phase-04/Study_Guide.md) |
+| 5 | [Persistence, missing observations and state memory](phases/phase-05/Study_Guide.md) |
+| 6 | [Causal velocity, closing rate and learned estimation](phases/phase-06/Study_Guide.md) |
+| 7 | [Causal trajectory forecasting](phases/phase-07/Study_Guide.md) |
+| 8 | [Forecast uncertainty, ellipses and geometric risk](phases/phase-08/Study_Guide.md) |
+| 9 | [Simulation transfer, domain shift and evidence-driven failure analysis](phases/phase-09/Study_Guide.md) |
+| 10 | [Real-world Tesla transfer: measurement truth, forecasting and cadence](phases/phase-10/Study_Guide.md) |
+| 11 | [Cross-phase evidence synthesis and research validation](phases/phase-11/Study_Guide.md) |
+| 12 | [Integration and reproducibility — preparation only](phases/phase-12/Study_Guide.md) |
 
 ## Suggested study sequence
 

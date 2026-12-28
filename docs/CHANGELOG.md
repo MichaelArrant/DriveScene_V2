@@ -10,7 +10,7 @@
 
 ## 2026-12-19 — Active-study lesson guides
 
-- Added 11 completed-phase study guides (15–30 minutes each), plus Phase 12 preparation; each has mathematical intuition, worked examples, retrieval practice, answers and physical report page references.
+- Added 11 completed-phase study guides, plus Phase 12 preparation; each has mathematical intuition, worked examples, retrieval practice, answers and physical report page references.
 - Mirrored lessons and study navigation locally; existing PDFs unchanged. Privacy policy for report imagery unchanged pending owner decision.
 
 ## 2026-12-19 — Full report originals and galleries
