@@ -1,0 +1,7 @@
+# Small, CPU-only environment for the software verification suite.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.8.4
+pyquaternion==0.9.9
+opencv-python-headless==4.10.0.84
+pytest==8.3.5

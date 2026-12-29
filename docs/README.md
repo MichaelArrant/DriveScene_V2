@@ -36,6 +36,7 @@
 - [Raw data and numerical results](DATA_AND_RESULTS.md)
 - [PDF and figure generation code](REPORT_SOURCES.md)
 - [Reproduction instructions](REPRODUCIBILITY.md)
+- [Software verification and automated testing](Software_Verification.md)
 - [Artifact inventory](ARTIFACT_INVENTORY.md)
 - [Research roadmap](ROADMAP.md)
 - [Archived Git versions](CHECKPOINTS.md)
