@@ -2,7 +2,7 @@
 
 Which pixels in a camera image show drivable road, and which show lane markings?
 
-**[Overview](#overview)** · **[All 48 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_01_Expanded_Visual_Lessons.pdf)**
+**[Overview](#overview)** · **[All 60 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_01_Expanded_Visual_Lessons.pdf)**
 
 ## Overview
 
@@ -41,10 +41,11 @@ New to the topic? Read the slides in order. They start from the basics and expla
 | [The target](#the-target) | 4–11 | What goes into the model, what comes out, and where the correct answers come from. |
 | [Convolution and DeepLabV3](#convolution-and-deeplabv3) | 12–17 | How a classical image network works, and the first DriveScene model. |
 | [Training](#training) | 18–24 | How the model learns from its mistakes, and what more data changed. |
-| [Attention and SegFormer-B2](#attention-and-segformer-b2) | 25–30 | How a newer kind of network looks at the whole image. |
-| [Measuring quality](#measuring-quality) | 31–34 | What IoU means, and why simple accuracy misleads. |
-| [Results and failures](#results-and-failures) | 35–45 | What the three models achieved, and where they still fail. |
-| [Limits and hand-off](#limits-and-hand-off) | 46–48 | What the results support, and what Phase 3 receives. |
+| [CNNs vs. Vision Transformers](#cnns-vs-vision-transformers) | 25–38 | How two families of image networks work, what each one costs, and where DriveScene uses them. |
+| [Attention and SegFormer-B2](#attention-and-segformer-b2) | 39–42 | How our transformer is built, and what we actually ran. |
+| [Measuring quality](#measuring-quality) | 43–46 | What IoU means, and why simple accuracy misleads. |
+| [Results and failures](#results-and-failures) | 47–57 | What the three models achieved, and where they still fail. |
+| [Limits and hand-off](#limits-and-hand-off) | 58–60 | What the results support, and what Phase 3 receives. |
 | [Quick reference](#quick-reference) | | Formulas, worked examples, practice questions and report pages |
 
 ## Getting oriented
@@ -119,21 +120,51 @@ How the model learns from its mistakes, and what more data changed.
 
 [Back to contents](#contents)
 
+## CNNs vs. Vision Transformers
+
+How two families of image networks work, what each one costs, and where DriveScene uses them.
+
+![Slide 25: Two families, built for two different problems](slides/Phase_01_25_Two_Families.webp)
+
+![Slide 26: How a CNN reads the street: small windows, layer by layer](slides/Phase_01_26_Cnn_Reach.webp)
+
+![Slide 27: Why look beyond the neighborhood?](slides/Phase_01_27_Why_Attention.webp)
+
+![Slide 28: A Vision Transformer starts by cutting the photo into patches](slides/Phase_01_28_Vit_Patches.webp)
+
+![Slide 29: Patch embedding: from a square of pixels to a vector](slides/Phase_01_29_Patch_Embedding.webp)
+
+![Slide 30: Why position has to be added](slides/Phase_01_30_Position.webp)
+
+![Slide 31: Self-attention: patches ask each other for help](slides/Phase_01_31_Attention_Intuition.webp)
+
+![Slide 32: Attention with numbers](slides/Phase_01_32_Attention_Math.webp)
+
+![Slide 33: Multi-head attention: several conversations at once](slides/Phase_01_33_Multi_Head.webp)
+
+![Slide 34: How far can one location see?](slides/Phase_01_34_Reach.webp)
+
+![Slide 35: One street, two ways of processing it](slides/Phase_01_35_Side_By_Side.webp)
+
+![Slide 36: What each design costs, and what it buys](slides/Phase_01_36_Tradeoffs.webp)
+
+![Slide 37: SegFormer-B2 is not a conventional ViT](slides/Phase_01_37_Segformer_Vs_Vit.webp)
+
+![Slide 38: Where these ideas live in DriveScene](slides/Phase_01_38_In_Drivescene.webp)
+
+[Back to contents](#contents)
+
 ## Attention and SegFormer-B2
 
-How a newer kind of network looks at the whole image.
+How our transformer is built, and what we actually ran.
 
-![Slide 25: Why look beyond the neighborhood?](slides/Phase_01_25_Why_Attention.webp)
+![Slide 39: SegFormer: four resolutions instead of one](slides/Phase_01_39_Segformer_Stages.webp)
 
-![Slide 26: Attention with numbers](slides/Phase_01_26_Attention_Math.webp)
+![Slide 40: Making attention affordable](slides/Phase_01_40_Efficient_Attention.webp)
 
-![Slide 27: SegFormer: four resolutions instead of one](slides/Phase_01_27_Segformer_Stages.webp)
+![Slide 41: SegFormer-B2 as DriveScene runs it](slides/Phase_01_41_Segformer_Ours.webp)
 
-![Slide 28: Making attention affordable](slides/Phase_01_28_Efficient_Attention.webp)
-
-![Slide 29: SegFormer-B2 as DriveScene runs it](slides/Phase_01_29_Segformer_Ours.webp)
-
-![Slide 30: What is, and is not, held constant](slides/Phase_01_30_Fairness.webp)
+![Slide 42: What is, and is not, held constant](slides/Phase_01_42_Fairness.webp)
 
 [Back to contents](#contents)
 
@@ -141,13 +172,13 @@ How a newer kind of network looks at the whole image.
 
 What IoU means, and why simple accuracy misleads.
 
-![Slide 31: IoU: how much do two shapes overlap?](slides/Phase_01_31_Iou.webp)
+![Slide 43: IoU: how much do two shapes overlap?](slides/Phase_01_43_Iou.webp)
 
-![Slide 32: Why 95% pixel accuracy proves very little](slides/Phase_01_32_Pixel_Accuracy.webp)
+![Slide 44: Why 95% pixel accuracy proves very little](slides/Phase_01_44_Pixel_Accuracy.webp)
 
-![Slide 33: Pooled score or average of images?](slides/Phase_01_33_Pooled.webp)
+![Slide 45: Pooled score or average of images?](slides/Phase_01_45_Pooled.webp)
 
-![Slide 34: A one-pixel shift can halve lane IoU](slides/Phase_01_34_Thin_Lines.webp)
+![Slide 46: A one-pixel shift can halve lane IoU](slides/Phase_01_46_Thin_Lines.webp)
 
 [Back to contents](#contents)
 
@@ -155,27 +186,27 @@ What IoU means, and why simple accuracy misleads.
 
 What the three models achieved, and where they still fail.
 
-![Slide 35: Main result: three models on the same dev images](slides/Phase_01_35_Main_Result.webp)
+![Slide 47: Main result: three models on the same dev images](slides/Phase_01_47_Main_Result.webp)
 
-![Slide 36: Why do two SegFormer numbers exist: 35.24% and 35.01%?](slides/Phase_01_36_Recovery.webp)
+![Slide 48: Why do two SegFormer numbers exist: 35.24% and 35.01%?](slides/Phase_01_48_Recovery.webp)
 
-![Slide 37: The model finds lanes generously](slides/Phase_01_37_Precision_Recall.webp)
+![Slide 49: The model finds lanes generously](slides/Phase_01_49_Precision_Recall.webp)
 
-![Slide 38: Performance varies a lot between images](slides/Phase_01_38_Distribution.webp)
+![Slide 50: Performance varies a lot between images](slides/Phase_01_50_Distribution.webp)
 
-![Slide 39: How to read a gallery case: five panels](slides/Phase_01_39_Read_Gallery.webp)
+![Slide 51: How to read a gallery case: five panels](slides/Phase_01_51_Read_Gallery.webp)
 
-![Slide 40: A typical daytime case: crosswalks count as lanes](slides/Phase_01_40_Typical_Case.webp)
+![Slide 52: A typical daytime case: crosswalks count as lanes](slides/Phase_01_52_Typical_Case.webp)
 
-![Slide 41: A failure worth studying: the dark, wet road](slides/Phase_01_41_Failure_Case.webp)
+![Slide 53: A failure worth studying: the dark, wet road](slides/Phase_01_53_Failure_Case.webp)
 
-![Slide 42: From lane pixels to lane objects](slides/Phase_01_42_Lane_Slots.webp)
+![Slide 54: From lane pixels to lane objects](slides/Phase_01_54_Lane_Slots.webp)
 
-![Slide 43: The hidden bug: curve points are not corners](slides/Phase_01_43_Bezier.webp)
+![Slide 55: The hidden bug: curve points are not corners](slides/Phase_01_55_Bezier.webp)
 
-![Slide 44: CLRerNet: a careful negative result](slides/Phase_01_44_Clrernet.webp)
+![Slide 56: CLRerNet: a careful negative result](slides/Phase_01_56_Clrernet.webp)
 
-![Slide 45: Could classical image processing do it instead?](slides/Phase_01_45_Classical.webp)
+![Slide 57: Could classical image processing do it instead?](slides/Phase_01_57_Classical.webp)
 
 [Back to contents](#contents)
 
@@ -183,11 +214,11 @@ What the three models achieved, and where they still fail.
 
 What the results support, and what Phase 3 receives.
 
-![Slide 46: Does a better mask help the next phases?](slides/Phase_01_46_Downstream.webp)
+![Slide 58: Does a better mask help the next phases?](slides/Phase_01_58_Downstream.webp)
 
-![Slide 47: What Phase 1 supports, and what it does not](slides/Phase_01_47_Limits.webp)
+![Slide 59: What Phase 1 supports, and what it does not](slides/Phase_01_59_Limits.webp)
 
-![Slide 48: Knowledge check, and the bridge to Phase 2](slides/Phase_01_48_Knowledge_Check.webp)
+![Slide 60: Knowledge check, and the bridge to Phase 2](slides/Phase_01_60_Knowledge_Check.webp)
 
 [Back to contents](#contents)
 
@@ -243,4 +274,4 @@ Correct background pixels do not count in any of the three. If the model must be
 
 ### Image credits
 
-- **BDD100K** (slides 1, 11, 39, 40, 41 and 44): © 2018 The Regents of the University of California. See the [license and copyright notice](visuals/BDD100K_DATA_LICENSE.rst). The images were cropped, scaled and combined with DriveScene results.
+- **BDD100K** (slides 1, 11, 25, 26, 28–30, 34, 35, 51, 52, 53 and 56): © 2018 The Regents of the University of California. See the [license and copyright notice](visuals/BDD100K_DATA_LICENSE.rst). The images were cropped, scaled and combined with DriveScene results.

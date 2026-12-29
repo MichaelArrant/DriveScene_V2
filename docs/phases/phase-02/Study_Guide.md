@@ -2,7 +2,7 @@
 
 How far away is each thing that the camera sees, in meters?
 
-**[Overview](#overview)** · **[All 47 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_02_Expanded_Visual_Lessons.pdf)**
+**[Overview](#overview)** · **[All 65 slides](#contents)** · **[Quick reference](#quick-reference)** · **[Download the slides as PDF](DriveScene_V2_Phase_02_Expanded_Visual_Lessons.pdf)**
 
 ## Overview
 
@@ -38,12 +38,13 @@ New to the topic? Read the slides in order. They start from the basics and expla
 | [Getting oriented](#getting-oriented) | 1–3 | Why pixels are not meters, and how Phase 2 closes the gap. |
 | [The camera](#the-camera) | 4–10 | How a point in the world becomes a pixel, and how to go back. |
 | [Coordinate frames](#coordinate-frames) | 11–14 | How positions move between camera, car and world. |
-| [Depth from a network](#depth-from-a-network) | 15–18 | What a depth network can and cannot know from one image. |
-| [Checking against LiDAR](#checking-against-lidar) | 19–23 | How laser points show the size of the error. |
-| [Fixing the scale](#fixing-the-scale) | 24–34 | Three attempts to correct the distances, and the final test. |
-| [From depth to objects](#from-depth-to-objects) | 35–39 | From a depth image to the position of a vehicle. |
-| [Reading the gallery](#reading-the-gallery) | 40–43 | How to read the figures in the Phase 2 gallery. |
-| [Limits and hand-off](#limits-and-hand-off) | 44–47 | What worked, what failed, and what Phase 3 receives. |
+| [Depth from a network](#depth-from-a-network) | 15–16 | What a depth network can and cannot know from one image. |
+| [Inside the depth network](#inside-the-depth-network) | 17–36 | What the encoder and the decoder do, step by step, and who trained which part. |
+| [Checking against LiDAR](#checking-against-lidar) | 37–41 | How laser points show the size of the error. |
+| [Fixing the scale](#fixing-the-scale) | 42–52 | Three attempts to correct the distances, and the final test. |
+| [From depth to objects](#from-depth-to-objects) | 53–57 | From a depth image to the position of a vehicle. |
+| [Reading the gallery](#reading-the-gallery) | 58–61 | How to read the figures in the Phase 2 gallery. |
+| [Limits and hand-off](#limits-and-hand-off) | 62–65 | What worked, what failed, and what Phase 3 receives. |
 | [Quick reference](#quick-reference) | | Formulas, worked examples, practice questions and report pages |
 
 ## Getting oriented
@@ -100,9 +101,51 @@ What a depth network can and cannot know from one image.
 
 ![Slide 16: How good is the ordering across many frames?](slides/Phase_02_16_Ordering.webp)
 
-![Slide 17: Inside Depth Anything V2 Metric](slides/Phase_02_17_Architecture.webp)
+[Back to contents](#contents)
 
-![Slide 18: Reading a metric depth image](slides/Phase_02_18_Read_Depth.webp)
+## Inside the depth network
+
+What the encoder and the decoder do, step by step, and who trained which part.
+
+![Slide 17: The whole journey: from one photo to one distance per pixel](slides/Phase_02_17_Journey.webp)
+
+![Slide 18: What is an encoder, and why do we need one?](slides/Phase_02_18_Encoder.webp)
+
+![Slide 19: A feature vector is a description made of numbers](slides/Phase_02_19_Feature_Vector.webp)
+
+![Slide 20: 384: how many numbers describe one patch](slides/Phase_02_20_Dims.webp)
+
+![Slide 21: 12 layers: the descriptions are improved twelve times](slides/Phase_02_21_Layers.webp)
+
+![Slide 22: 6 attention heads: six ways of listening in each layer](slides/Phase_02_22_Heads.webp)
+
+![Slide 23: Positional embeddings: where did this patch come from?](slides/Phase_02_23_Position.webp)
+
+![Slide 24: Self-supervised learning: the photo provides the exercise](slides/Phase_02_24_Self_Supervised.webp)
+
+![Slide 25: Teacher and student: where the target comes from](slides/Phase_02_25_Teacher_Student.webp)
+
+![Slide 26: Same architecture, different training: ViT classifier and DINOv2](slides/Phase_02_26_Vit_To_Dinov2.webp)
+
+![Slide 27: Check yourself: the encoder](slides/Phase_02_27_Check_Encoder.webp)
+
+![Slide 28: Why the encoder alone does not give a depth map](slides/Phase_02_28_Why_Decoder.webp)
+
+![Slide 29: Coarse and fine: two kinds of map the decoder needs](slides/Phase_02_29_Coarse_Fine.webp)
+
+![Slide 30: How convolutions combine the patches](slides/Phase_02_30_Combine.webp)
+
+![Slide 31: The DPT decoder: from patch vectors back to a depth map](slides/Phase_02_31_Dpt_Decoder.webp)
+
+![Slide 32: Four training stages: who did what?](slides/Phase_02_32_Training_Stages.webp)
+
+![Slide 33: Which weights changed at each stage?](slides/Phase_02_33_Who_Changed.webp)
+
+![Slide 34: The complete model: Depth Anything V2 Metric](slides/Phase_02_34_Architecture.webp)
+
+![Slide 35: Reading a metric depth image](slides/Phase_02_35_Read_Depth.webp)
+
+![Slide 36: Check yourself: decoder and training stages](slides/Phase_02_36_Check_Decoder.webp)
 
 [Back to contents](#contents)
 
@@ -110,15 +153,15 @@ What a depth network can and cannot know from one image.
 
 How laser points show the size of the error.
 
-![Slide 19: The reference: laser points painted on the photo](slides/Phase_02_19_Lidar.webp)
+![Slide 37: The reference: laser points painted on the photo](slides/Phase_02_37_Lidar.webp)
 
-![Slide 20: Four error numbers, computed by hand](slides/Phase_02_20_Metrics.webp)
+![Slide 38: Four error numbers, computed by hand](slides/Phase_02_38_Metrics.webp)
 
-![Slide 21: First metric test: every dot is one laser point](slides/Phase_02_21_Scatter_First.webp)
+![Slide 39: First metric test: every dot is one laser point](slides/Phase_02_39_Scatter_First.webp)
 
-![Slide 22: Scenes, not frames, must be kept apart](slides/Phase_02_22_Splits.webp)
+![Slide 40: Scenes, not frames, must be kept apart](slides/Phase_02_40_Splits.webp)
 
-![Slide 23: The downloaded model on eight development scenes](slides/Phase_02_23_Zeroshot.webp)
+![Slide 41: The downloaded model on eight development scenes](slides/Phase_02_41_Zeroshot.webp)
 
 [Back to contents](#contents)
 
@@ -126,27 +169,27 @@ How laser points show the size of the error.
 
 Three attempts to correct the distances, and the final test.
 
-![Slide 24: Attempt 1: multiply everything by one number](slides/Phase_02_24_Global_Cal.webp)
+![Slide 42: Attempt 1: multiply everything by one number](slides/Phase_02_42_Global_Cal.webp)
 
-![Slide 25: Why one number cannot work: the sign flips](slides/Phase_02_25_Signed_Bias.webp)
+![Slide 43: Why one number cannot work: the sign flips](slides/Phase_02_43_Signed_Bias.webp)
 
-![Slide 26: Attempt 2: bend the ruler with a monotonic curve](slides/Phase_02_26_Monotonic.webp)
+![Slide 44: Attempt 2: bend the ruler with a monotonic curve](slides/Phase_02_44_Monotonic.webp)
 
-![Slide 27: Attempt 3: let the network relearn meters](slides/Phase_02_27_Supervision.webp)
+![Slide 45: Attempt 3: let the network relearn meters](slides/Phase_02_45_Supervision.webp)
 
-![Slide 28: The training loss works with ratios](slides/Phase_02_28_Silog.webp)
+![Slide 46: The training loss works with ratios](slides/Phase_02_46_Silog.webp)
 
-![Slide 29: DriveScene's change: each distance range gets one vote](slides/Phase_02_29_Balancing.webp)
+![Slide 47: DriveScene's change: each distance range gets one vote](slides/Phase_02_47_Balancing.webp)
 
-![Slide 30: What was trained, exactly](slides/Phase_02_30_Training_Setup.webp)
+![Slide 48: What was trained, exactly](slides/Phase_02_48_Training_Setup.webp)
 
-![Slide 31: Two runs, three epochs each: watch the far range](slides/Phase_02_31_Training_Curves.webp)
+![Slide 49: Two runs, three epochs each: watch the far range](slides/Phase_02_49_Training_Curves.webp)
 
-![Slide 32: Choosing the model: average the ranges, not the points](slides/Phase_02_32_Selection.webp)
+![Slide 50: Choosing the model: average the ranges, not the points](slides/Phase_02_50_Selection.webp)
 
-![Slide 33: The one-time test on unseen scenes](slides/Phase_02_33_Holdout.webp)
+![Slide 51: The one-time test on unseen scenes](slides/Phase_02_51_Holdout.webp)
 
-![Slide 34: What does a 2.9 m average really mean?](slides/Phase_02_34_Meaning.webp)
+![Slide 52: What does a 2.9 m average really mean?](slides/Phase_02_52_Meaning.webp)
 
 [Back to contents](#contents)
 
@@ -154,15 +197,15 @@ Three attempts to correct the distances, and the final test.
 
 From a depth image to the position of a vehicle.
 
-![Slide 35: From a depth image to one position per vehicle](slides/Phase_02_35_Object_Xyz.webp)
+![Slide 53: From a depth image to one position per vehicle](slides/Phase_02_53_Object_Xyz.webp)
 
-![Slide 36: 336 vehicles: sideways good, forward poor](slides/Phase_02_36_Object_Results.webp)
+![Slide 54: 336 vehicles: sideways good, forward poor](slides/Phase_02_54_Object_Results.webp)
 
-![Slide 37: An oracle test: which ingredient is to blame?](slides/Phase_02_37_Oracle.webp)
+![Slide 55: An oracle test: which ingredient is to blame?](slides/Phase_02_55_Oracle.webp)
 
-![Slide 38: Would a different sampling rule help?](slides/Phase_02_38_Sampling.webp)
+![Slide 56: Would a different sampling rule help?](slides/Phase_02_56_Sampling.webp)
 
-![Slide 39: Surface is not center](slides/Phase_02_39_Surface_Center.webp)
+![Slide 57: Surface is not center](slides/Phase_02_57_Surface_Center.webp)
 
 [Back to contents](#contents)
 
@@ -170,13 +213,13 @@ From a depth image to the position of a vehicle.
 
 How to read the figures in the Phase 2 gallery.
 
-![Slide 40: The six-panel figures, panel by panel](slides/Phase_02_40_Six_Panels.webp)
+![Slide 58: The six-panel figures, panel by panel](slides/Phase_02_58_Six_Panels.webp)
 
-![Slide 41: Zoom on panel F: the top view](slides/Phase_02_41_Zoom_Top.webp)
+![Slide 59: Zoom on panel F: the top view](slides/Phase_02_59_Zoom_Top.webp)
 
-![Slide 42: A good overlay can hide a bad distance](slides/Phase_02_42_Overlay_Hides.webp)
+![Slide 60: A good overlay can hide a bad distance](slides/Phase_02_60_Overlay_Hides.webp)
 
-![Slide 43: Six examples side by side: the error is not a constant](slides/Phase_02_43_Six_Cases.webp)
+![Slide 61: Six examples side by side: the error is not a constant](slides/Phase_02_61_Six_Cases.webp)
 
 [Back to contents](#contents)
 
@@ -184,13 +227,13 @@ How to read the figures in the Phase 2 gallery.
 
 What worked, what failed, and what Phase 3 receives.
 
-![Slide 44: What worked, what failed, and why](slides/Phase_02_44_Worked_Failed.webp)
+![Slide 62: What worked, what failed, and why](slides/Phase_02_62_Worked_Failed.webp)
 
-![Slide 45: What Phase 2 does not claim](slides/Phase_02_45_Limits.webp)
+![Slide 63: What Phase 2 does not claim](slides/Phase_02_63_Limits.webp)
 
-![Slide 46: Check your understanding](slides/Phase_02_46_Check.webp)
+![Slide 64: Check your understanding](slides/Phase_02_64_Check.webp)
 
-![Slide 47: What Phase 3 receives](slides/Phase_02_47_Handoff.webp)
+![Slide 65: What Phase 3 receives](slides/Phase_02_65_Handoff.webp)
 
 [Back to contents](#contents)
 
@@ -262,4 +305,4 @@ A model can return depth, one divided by depth (inverse depth), or only an order
 
 ### Image credits
 
-- **nuScenes** (slides 1, 7, 13, 15, 18, 19 and 40–43): H. Caesar et al., [nuScenes: A multimodal dataset for autonomous driving](https://arxiv.org/abs/1903.11027), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The images were cropped, scaled and combined with DriveScene results. They stay under the same license.
+- **nuScenes** (slides 1, 7, 13, 15, 17, 19, 20, 22–26, 28, 29, 35, 37 and 58–61): H. Caesar et al., [nuScenes: A multimodal dataset for autonomous driving](https://arxiv.org/abs/1903.11027), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The images were cropped, scaled and combined with DriveScene results. They stay under the same license.
