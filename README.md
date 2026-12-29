@@ -17,6 +17,9 @@ Across the investigations, one pattern emerged: improvements in individual compo
 
 ## Key research findings
 
+TBD
+
+<!-- Original findings preserved pending study and review.
 **1. Better depth can worsen occupancy (Phase 9).** On 3,200 paired CARLA frames (196.8 million common valid depth pixels), a learned multiplicative depth correction improved typical near-surface localization while increasing larger depth errors and incorrect free-space assertions. Detector boxes and occupancy gates were unchanged.
 
 | Metric | Original | Adapted | Change |
@@ -39,6 +42,7 @@ Across the investigations, one pattern emerged: improvements in individual compo
 **4. Uncertainty coverage fell below its target (Phase 9).** A membership-evaluator audit of 53,001 method-windows across ten cohorts invalidated the archived 100% joint coverage. Corrected conditioned-ellipse coverage (regions scaled by range and track history) was 85.97% on 2,195 original-holdout windows, 4.03 percentage points below the 90% target. Joint coverage requires all six forecast horizons to fall inside their corresponding regions.
 
 *Evidence: [Phase 9 report, pp. 51, 111–113](docs/phases/phase-09/Technical_Report.pdf#page=111) · [Corrected coverage CSV](docs/phases/phase-09/data/DriveScene_Phase9_Report_Review/uncertainty_coverage_all_cohorts_summary.csv).*
+-->
 
 ## Core perception pipeline
 
