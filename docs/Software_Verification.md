@@ -20,9 +20,19 @@ The test suite combines new deterministic cases with existing synthetic checks f
 
 ## Continuous integration (CI)
 
-[View automated test runs](https://github.com/MichaelArrant/DriveScene_V2/actions/workflows/software-verification.yml).
+### What is CI?
 
-GitHub Actions runs the CPU-only suite automatically when relevant V2 source code, tests or the workflow change in a push or pull request. It can also be launched manually. A failing assertion produces a failed workflow, making a software regression visible independently of the research metrics.
+Continuous integration (CI) is a software engineering practice in which changes to a shared codebase are automatically checked as they are integrated. Normally, a developer might make a change and run tests manually. With CI, pushing a relevant change to GitHub can automatically start a fresh computing environment, install the required software, and execute those same tests. GitHub records whether the checks passed or failed, so the developer can detect problems introduced by a change without having to remember to test everything manually.
+
+The automated tests and CI serve two different purposes. A test defines a known input, an expected result, and a comparison with the actual result produced by the software. CI is the system that runs those tests automatically. For example, if a developer accidentally reverses the left/right coordinate convention in DriveScene's occupancy grid, a test with a known physical location should fail. This is called detecting a software regression: a change has broken behavior that previously worked correctly.
+
+### How DriveScene V2 uses CI
+
+DriveScene V2 uses GitHub Actions to run a small, CPU-only suite of 31 automated checks on selected geometry, tracking, and memory routines. When relevant source code, tests, or the workflow configuration change in a push or pull request, GitHub launches a clean environment, installs the test dependencies, runs the Python tests, and reports a pass or fail. The workflow can also be started manually. The first GitHub Actions run completed successfully.
+
+This is separate from the computer vision research itself. CI does not train SegFormer, test a new driving dataset, or establish that the perception pipeline is accurate in every driving situation. Its purpose is to help verify that selected pieces of software continue to behave as intended when the code changes.
+
+[View automated test runs](https://github.com/MichaelArrant/DriveScene_V2/actions/workflows/software-verification.yml).
 
 ## Run the checks locally
 
